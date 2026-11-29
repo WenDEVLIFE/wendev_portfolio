@@ -19,9 +19,12 @@ interface Review {
     createdAt: string;
 }
 
-function ReviewCard({ review }: { review: Review }) {
+function ReviewCard({ review, duplicate = false }: { review: Review; duplicate?: boolean }) {
     return (
-        <div className="review-card flex-shrink-0 w-[350px] rounded-3xl border border-border bg-card backdrop-blur-[24px] p-6 sm:p-8 flex flex-col justify-between hover:border-border/80 hover:bg-card/80 transition-all duration-300 group">
+        <div
+            aria-hidden={duplicate || undefined}
+            className="review-card flex-shrink-0 w-[350px] rounded-3xl border border-border bg-card backdrop-blur-[24px] p-6 sm:p-8 flex flex-col justify-between hover:border-border/80 hover:bg-card/80 transition-all duration-300 group"
+        >
             <div>
                 <div className="flex items-center gap-1 mb-4 text-yellow-400">
                     {[1, 2, 3, 4, 5].map((star) => (
@@ -287,9 +290,10 @@ export function Reviews() {
                         {reviews.map((review) => (
                             <ReviewCard key={review.id} review={review} />
                         ))}
-                        {/* Duplicate set for seamless loop */}
+                        {/* Duplicate set for seamless loop. Hidden from assistive
+                            technology so each review is announced once. */}
                         {reviews.map((review) => (
-                            <ReviewCard key={`dup-${review.id}`} review={review} />
+                            <ReviewCard key={`dup-${review.id}`} review={review} duplicate />
                         ))}
                     </div>
                 </div>

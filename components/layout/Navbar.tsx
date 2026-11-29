@@ -14,8 +14,15 @@ interface NavbarProps {
 export function Navbar({ content }: NavbarProps) {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    // next-themes resolves the active theme after hydration. Reading resolvedTheme
+    // during the first client render makes the theme buttons appear in the client
+    // tree but not in the server HTML, so gate on an explicit mount flag instead.
+    const [mounted, setMounted] = useState(false);
     const { resolvedTheme, setTheme } = useTheme();
-    const mounted = resolvedTheme !== undefined;
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -38,6 +45,7 @@ export function Navbar({ content }: NavbarProps) {
                     alt={content.logoAlt}
                     width={100}
                     height={32}
+                    loading="eager"
                     className="h-6 md:h-8 w-auto object-contain brightness-0 dark:brightness-100"
                 />
             </div>

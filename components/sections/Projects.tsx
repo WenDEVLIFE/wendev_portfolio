@@ -127,6 +127,7 @@ export function Projects() {
                                     src={project.image}
                                     alt={project.name}
                                     fill
+                                    sizes="(min-width: 768px) 50vw, 100vw"
                                     className="object-cover z-0 transition-transform duration-700 group-hover:scale-105"
                                 />
                             ) : (
@@ -214,6 +215,7 @@ export function Projects() {
                                 src={selectedImage}
                                 alt="Project Full View"
                                 fill
+                                sizes="(min-width: 1152px) 1152px, 100vw"
                                 className="object-contain bg-background/50"
                                 quality={100}
                             />

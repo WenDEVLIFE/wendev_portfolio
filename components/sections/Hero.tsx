@@ -24,6 +24,7 @@ export function Hero({ content }: HeroProps) {
                     src={content.profileImage}
                     alt="Frouen Medina Jr."
                     fill
+                    sizes="(min-width: 768px) 160px, 128px"
                     className="rounded-full object-cover border border-border relative z-10"
                     priority
                 />

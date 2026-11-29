@@ -19,10 +19,10 @@ Test profile: Lighthouse 13.6.0, emulated Moto G Power, Slow 4G, initial mobile 
 
 ## Chunk 1 — Put primary content in the initial HTML
 
-- [ ] Fetch shared portfolio content once in the server-rendered page path.
-- [ ] Pass content to Navbar, Hero, Footer, and Contact instead of issuing duplicate `/api/content` requests.
-- [ ] Use ISR with a 60-second revalidation window so admin updates remain timely.
-- [ ] Ensure the hero heading and LCP asset are discoverable without waiting for client JavaScript.
+- [x] Fetch shared portfolio content once in the server-rendered page path.
+- [x] Pass content to Navbar, Hero, Footer, and Contact instead of issuing duplicate `/api/content` requests.
+- [x] Use ISR with a 60-second revalidation window so admin updates remain timely.
+- [x] Ensure the hero heading and LCP asset are discoverable without waiting for client JavaScript.
 
 **Acceptance criteria**
 
@@ -32,11 +32,11 @@ Test profile: Lighthouse 13.6.0, emulated Moto G Power, Slow 4G, initial mobile 
 
 ## Chunk 2 — Defer below-the-fold JavaScript
 
-- [ ] Replace eager `LazySections` mounting with viewport-gated loading using `IntersectionObserver`.
-- [ ] Reserve section space or use stable placeholders to avoid layout shifts.
-- [ ] Load Projects, Reviews, Contact, and ChatBot only near interaction or viewport entry.
-- [ ] Keep reCAPTCHA off the critical path and load it only when the contact flow needs it.
-- [ ] Do not render reCAPTCHA when the public site key is missing.
+- [x] Replace eager `LazySections` mounting with viewport-gated loading using `IntersectionObserver`.
+- [x] Reserve section space or use stable placeholders to avoid layout shifts.
+- [x] Load Projects, Reviews, Contact, and ChatBot only near interaction or viewport entry.
+- [x] Keep reCAPTCHA off the critical path and load it only when the contact flow needs it.
+- [x] Do not render reCAPTCHA when the public site key is missing.
 
 **Acceptance criteria**
 
@@ -46,10 +46,10 @@ Test profile: Lighthouse 13.6.0, emulated Moto G Power, Slow 4G, initial mobile 
 
 ## Chunk 3 — Move visual motion off the main thread
 
-- [ ] Replace large blurred Framer Motion loops with CSS transform/opacity animation or static mobile variants.
-- [ ] Remove the hero `filter: blur(...)` reveal on mobile.
-- [ ] Replace Navbar `max-width` and padding animation with composited transforms or discrete states.
-- [ ] Honor `prefers-reduced-motion` across continuous and entrance animations.
+- [x] Replace large blurred Framer Motion loops with CSS transform/opacity animation or static mobile variants.
+- [x] Remove the hero `filter: blur(...)` reveal on mobile.
+- [x] Replace Navbar `max-width` and padding animation with composited transforms or discrete states.
+- [x] Honor `prefers-reduced-motion` across continuous and entrance animations.
 
 **Acceptance criteria**
 
@@ -59,11 +59,11 @@ Test profile: Lighthouse 13.6.0, emulated Moto G Power, Slow 4G, initial mobile 
 
 ## Chunk 4 — Fix accessibility and semantic defects
 
-- [ ] Add accessible names to the mobile menu, rating stars, lightbox controls, chat launcher, chat close, and chat send buttons.
-- [ ] Correct the Reviews heading hierarchy so levels do not skip.
-- [ ] Remove the duplicate `id="about"` landmark.
+- [x] Add accessible names to the mobile menu, rating stars, lightbox controls, chat launcher, chat close, and chat send buttons.
+- [x] Correct the Reviews heading hierarchy so levels do not skip.
+- [x] Remove the duplicate `id="about"` landmark.
 - [ ] Increase muted foreground contrast until text meets WCAG AA.
-- [ ] Verify identical links expose consistent purposes.
+- [x] Verify identical links expose consistent purposes.
 
 **Acceptance criteria**
 
@@ -73,8 +73,8 @@ Test profile: Lighthouse 13.6.0, emulated Moto G Power, Slow 4G, initial mobile 
 
 ## Chunk 5 — Optimize assets and verify the release
 
-- [ ] Compress or replace oversized assets, beginning with the approximately 1.38 MB navy logo.
-- [ ] Prevent hidden theme-specific images from being requested unnecessarily.
+- [x] Compress or replace oversized assets, beginning with the approximately 1.38 MB navy logo.
+- [x] Prevent hidden theme-specific images from being requested unnecessarily.
 - [ ] Run production build, lint, and focused tests after each implementation chunk.
 - [ ] Re-run mobile Lighthouse three times and record the median results.
 - [ ] Confirm the browser console is clean during the audited page load.

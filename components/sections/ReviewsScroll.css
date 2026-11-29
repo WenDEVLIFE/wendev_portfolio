@@ -30,6 +30,18 @@
     animation-play-state: paused;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .reviews-scroll-viewport {
+        overflow-x: auto;
+        mask-image: none;
+        -webkit-mask-image: none;
+    }
+
+    .reviews-scroll-track {
+        animation: none;
+    }
+}
+
 @keyframes scroll-reviews {
     0% {
         transform: translateX(0);

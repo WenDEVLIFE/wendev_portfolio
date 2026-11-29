@@ -5,24 +5,17 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
+import type { SiteContent } from "@/lib/default-content";
 
-interface NavContent {
-    links: { label: string; href: string }[];
-    businessHours: string;
-    logo: string;
-    logoAlt: string;
+interface NavbarProps {
+    content: SiteContent["nav"];
 }
 
-export function Navbar() {
+export function Navbar({ content }: NavbarProps) {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
-    const [content, setContent] = useState<NavContent | null>(null);
     const { resolvedTheme, setTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    const mounted = resolvedTheme !== undefined;
 
     useEffect(() => {
         const handleScroll = () => {
@@ -33,53 +26,19 @@ export function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
-    useEffect(() => {
-        fetch("/api/content").then(r => r.json()).then(d => setContent(d.content?.nav || null)).catch(() => {});
-    }, []);
-
-    if (!content) {
-        return (
-            <div className="sticky top-6 z-50 mx-4 md:mx-auto bg-card backdrop-blur-[24px] border border-border rounded-full py-3 px-6 shadow-2xl shadow-black/20 dark:shadow-black/50">
-                <div className="flex items-center justify-between">
-                    <div className="h-6 w-24 bg-muted rounded animate-pulse" />
-                    <div className="hidden md:flex gap-4">
-                        <div className="h-4 w-12 bg-muted rounded animate-pulse" />
-                        <div className="h-4 w-12 bg-muted rounded animate-pulse" />
-                        <div className="h-4 w-12 bg-muted rounded animate-pulse" />
-                    </div>
-                    <div className="md:hidden h-6 w-6 bg-muted rounded animate-pulse" />
-                </div>
-            </div>
-        );
-    }
-
     return (
-        <motion.nav
-            animate={{
-                paddingLeft: isScrolled ? "1.0rem" : "1.5rem",
-                paddingRight: isScrolled ? "1.0rem" : "1.5rem",
-                maxWidth: isScrolled ? "64rem" : "88rem",
-            }}
-            transition={{
-                duration: 0.5,
-                ease: [0.22, 1, 0.36, 1],
-            }}
-            className="bg-card backdrop-blur-[24px] border border-border sticky top-6 z-50 mx-4 flex items-center justify-between rounded-full py-3 shadow-2xl shadow-black/20 dark:shadow-black/50 md:mx-auto"
+        <nav
+            className={`bg-card backdrop-blur-[24px] border border-border sticky top-6 z-50 mx-4 flex items-center justify-between rounded-full py-3 shadow-2xl shadow-black/20 dark:shadow-black/50 md:mx-auto ${
+                isScrolled ? "max-w-5xl px-4" : "max-w-[88rem] px-6"
+            }`}
         >
             <div className="flex items-center">
-                <Image
-                    src="/assets/logo/NAVY-BLUE-LOGO-PNG.png"
-                    alt={content.logoAlt}
-                    width={100}
-                    height={32}
-                    className="h-6 md:h-8 w-auto object-contain block dark:hidden"
-                />
                 <Image
                     src={content.logo}
                     alt={content.logoAlt}
                     width={100}
                     height={32}
-                    className="h-6 md:h-8 w-auto object-contain hidden dark:block"
+                    className="h-6 md:h-8 w-auto object-contain brightness-0 dark:brightness-100"
                 />
             </div>
 
@@ -95,6 +54,7 @@ export function Navbar() {
                         onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
                         className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                         aria-label="Toggle theme"
+                        title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
                     >
                         {resolvedTheme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                     </button>
@@ -105,6 +65,9 @@ export function Navbar() {
             <button
                 className="md:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="mobile-navigation"
             >
                 {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -118,6 +81,7 @@ export function Navbar() {
                         exit={{ opacity: 0, y: -10, scale: 0.95 }}
                         transition={{ duration: 0.2 }}
                         className="absolute left-0 top-[calc(100%+12px)] w-full rounded-[2rem] border border-border bg-white/95 dark:bg-black/95 p-6 backdrop-blur-2xl shadow-2xl md:hidden"
+                        id="mobile-navigation"
                     >
                         <div className="flex flex-col gap-6 text-center text-lg font-medium text-muted-foreground">
                             {content.links.map(link => (
@@ -127,6 +91,7 @@ export function Navbar() {
                                 <button
                                     onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
                                     className="flex items-center justify-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
+                                    aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
                                 >
                                     {resolvedTheme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
                                     {resolvedTheme === 'dark' ? 'Light Mode' : 'Dark Mode'}
@@ -136,6 +101,6 @@ export function Navbar() {
                     </motion.div>
                 )}
             </AnimatePresence>
-        </motion.nav>
+        </nav>
     );
 }

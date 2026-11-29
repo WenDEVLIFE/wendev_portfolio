@@ -29,7 +29,7 @@ function LoadingDots() {
     }, []);
 
     return (
-        <span className="font-mono text-muted-foreground/70 tracking-wider">{dots}</span>
+        <span className="font-mono text-muted-foreground tracking-wider">{dots}</span>
     );
 }
 
@@ -94,8 +94,12 @@ function BotMessage({ content }: { content: string }) {
     );
 }
 
-export function ChatBot() {
-    const [isOpen, setIsOpen] = useState(false);
+interface ChatBotProps {
+    initiallyOpen?: boolean;
+}
+
+export function ChatBot({ initiallyOpen = false }: ChatBotProps) {
+    const [isOpen, setIsOpen] = useState(initiallyOpen);
     const [messages, setMessages] = useState<Message[]>([
         { role: "bot", content: "Hi! I'm Frouen's AI assistant. Ask me anything about his projects, skills, or experience!" }
     ]);
@@ -124,6 +128,15 @@ export function ChatBot() {
         document.addEventListener("mousedown", handleClickOutside);
         return () => document.removeEventListener("mousedown", handleClickOutside);
     }, []);
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setIsOpen(false);
+        };
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [isOpen]);
 
     const charLimit = 1000;
 
@@ -156,7 +169,7 @@ export function ChatBot() {
             } else {
                 setMessages(prev => [...prev, { role: "bot", content: "Sorry, I encountered an error. Please try again." }]);
             }
-        } catch (_error) {
+        } catch {
             setMessages(prev => [...prev, { role: "bot", content: "Failed to connect to AI. Please check your connection." }]);
         } finally {
             setIsLoading(false);
@@ -185,6 +198,9 @@ export function ChatBot() {
                         exit={{ x: "100%" }}
                         transition={{ type: "spring", damping: 28, stiffness: 300 }}
                         className="fixed top-0 right-0 z-[100] h-full w-full sm:w-[420px] bg-white/95 dark:bg-black/95 backdrop-blur-2xl border-l border-border flex flex-col shadow-2xl"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="AI assistant"
                     >
                         <div className="p-5 pb-3 border-b border-border flex items-center justify-between shrink-0">
                             <div className="flex items-center gap-2">
@@ -193,6 +209,7 @@ export function ChatBot() {
                             <button
                                 onClick={() => setIsOpen(false)}
                                 className="p-1.5 hover:bg-muted rounded-full transition-colors"
+                                aria-label="Close AI assistant"
                             >
                                 <X className="w-4 h-4 text-muted-foreground" />
                             </button>
@@ -259,10 +276,12 @@ export function ChatBot() {
                                         type="button"
                                         onClick={() => setShowModelPicker(!showModelPicker)}
                                         className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-muted border border-border text-[10px] font-medium text-muted-foreground hover:text-foreground hover:border-ring transition-colors"
+                                        aria-label={`Select AI model. Current model: ${model.label}`}
+                                        aria-expanded={showModelPicker}
                                     >
-                                        <span className="text-muted-foreground/60 mr-0.5">-=-</span>
+                                        <span className="text-muted-foreground mr-0.5">-=-</span>
                                         {model.label}
-                                        <span className="text-muted-foreground/60 ml-0.5">-=-</span>
+                                        <span className="text-muted-foreground ml-0.5">-=-</span>
                                         <ChevronDown className={`w-3 h-3 transition-transform ${showModelPicker ? "rotate-180" : ""}`} />
                                     </button>
                                     <AnimatePresence>
@@ -293,6 +312,7 @@ export function ChatBot() {
                                 </div>
                                 <div className="relative flex-1 min-w-0">
                                     <input
+                                        aria-label="Message to AI assistant"
                                         type="text"
                                         value={input}
                                         onChange={(e) => {
@@ -302,9 +322,9 @@ export function ChatBot() {
                                         }}
                                         placeholder="Ask about projects..."
                                         maxLength={charLimit}
-                                        className="w-full bg-muted border border-border rounded-xl px-4 py-2.5 pr-14 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-ring transition-colors"
+                                        className="w-full bg-muted border border-border rounded-xl px-4 py-2.5 pr-14 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring transition-colors"
                                     />
-                                    <span className="absolute right-3 bottom-2.5 text-[10px] font-mono text-muted-foreground/60 pointer-events-none">
+                                    <span className="absolute right-3 bottom-2.5 text-[10px] font-mono text-muted-foreground pointer-events-none">
                                         {input.length}/{charLimit}
                                     </span>
                                 </div>
@@ -312,6 +332,7 @@ export function ChatBot() {
                                     type="submit"
                                     disabled={!input.trim() || isLoading || input.length > charLimit}
                                     className="p-2.5 bg-accent text-accent-foreground rounded-xl disabled:opacity-50 transition-all hover:scale-105 active:scale-95 shrink-0"
+                                    aria-label="Send message"
                                 >
                                     <Send className="w-4 h-4" />
                                 </button>
@@ -327,6 +348,9 @@ export function ChatBot() {
                 onClick={() => setIsOpen(!isOpen)}
                 style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 90 }}
                 className="bg-accent text-accent-foreground p-4 rounded-full shadow-2xl flex items-center justify-center relative"
+                aria-label={isOpen ? "Close AI assistant" : "Open AI assistant"}
+                aria-expanded={isOpen}
+                aria-haspopup="dialog"
             >
                 <MessageSquare className="w-6 h-6" />
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-background" />

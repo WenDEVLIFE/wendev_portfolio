@@ -1,22 +1,10 @@
 import { NextResponse } from "next/server";
 import { getAdminDb } from "@/lib/firebase-admin";
 import { verifyAdmin } from "@/lib/auth-utils";
-import { DEFAULT_CONTENT, type SiteContent } from "@/lib/default-content";
-
-const DOC_PATH = "config/site";
-
-async function getContent(): Promise<SiteContent> {
-    try {
-        const doc = await getAdminDb().doc(DOC_PATH).get();
-        if (doc.exists) {
-            return { ...DEFAULT_CONTENT, ...doc.data() } as SiteContent;
-        }
-    } catch {}
-    return DEFAULT_CONTENT;
-}
+import { DOC_PATH, getSiteContent } from "@/lib/site-content";
 
 export async function GET() {
-    const content = await getContent();
+    const content = await getSiteContent();
     return NextResponse.json({ content });
 }
 

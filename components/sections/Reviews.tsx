@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import dynamic from "next/dynamic";
 import { Star, MessageSquare, Plus, X } from "lucide-react";
-import ReCAPTCHA from "react-google-recaptcha";
 import { toast } from "react-hot-toast";
 import { useTheme } from "next-themes";
 import "./ReviewsScroll.css";
+
+const Captcha = dynamic(() => import("@/components/ui/Captcha").then((module) => module.Captcha), { ssr: false });
 
 interface Review {
     id: string;
@@ -35,12 +37,12 @@ function ReviewCard({ review }: { review: Review }) {
             </div>
             <div className="border-t border-border/50 pt-4 flex items-center justify-between">
                 <div>
-                    <h4 className="font-semibold text-foreground text-sm">{review.reviewerName}</h4>
+                    <h3 className="font-semibold text-foreground text-sm">{review.reviewerName}</h3>
                     {review.company && (
-                        <p className="text-xs text-muted-foreground/70 mt-0.5">{review.company}</p>
+                        <p className="text-xs text-muted-foreground mt-0.5">{review.company}</p>
                     )}
                 </div>
-                <span className="text-[10px] text-muted-foreground/60 font-mono">
+                <span className="text-[10px] text-muted-foreground font-mono">
                     {new Date(review.createdAt).toLocaleDateString(undefined, { year: "numeric", month: "short" })}
                 </span>
             </div>
@@ -53,11 +55,6 @@ export function Reviews() {
     const [isLoading, setIsLoading] = useState(true);
     const [showForm, setShowForm] = useState(false);
     const { resolvedTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
-
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
     const [formData, setFormData] = useState({
         reviewerName: "",
@@ -66,7 +63,13 @@ export function Reviews() {
         content: ""
     });
     const [isPending, setIsPending] = useState(false);
-    const recaptchaRef = useRef<ReCAPTCHA>(null);
+    const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+    const recaptchaSiteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY;
+
+    const closeReviewDialog = useCallback(() => {
+        setShowForm(false);
+        setRecaptchaToken(null);
+    }, []);
 
     const fetchReviews = async () => {
         try {
@@ -86,11 +89,24 @@ export function Reviews() {
         fetchReviews();
     }, []);
 
+    useEffect(() => {
+        if (!showForm) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") closeReviewDialog();
+        };
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [showForm, closeReviewDialog]);
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
 
-        const token = recaptchaRef.current?.getValue();
-        if (!token) {
+        if (!recaptchaSiteKey) {
+            toast.error("Review verification is temporarily unavailable.");
+            return;
+        }
+
+        if (!recaptchaToken) {
             toast.error("Please complete the reCAPTCHA verification.");
             return;
         }
@@ -101,21 +117,20 @@ export function Reviews() {
             const res = await fetch("/api/reviews", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ ...formData, recaptchaToken: token }),
+                body: JSON.stringify({ ...formData, recaptchaToken }),
             });
 
             if (res.ok) {
                 toast.success("Thank you! Your review has been submitted for approval.");
                 setFormData({ reviewerName: "", company: "", rating: 5, content: "" });
-                setShowForm(false);
-                recaptchaRef.current?.reset();
+                closeReviewDialog();
                 fetchReviews();
             } else {
                 const data = await res.json();
                 throw new Error(data.error || "Failed to submit review");
             }
-        } catch (error: any) {
-            toast.error(error.message || "Something went wrong. Please try again.");
+        } catch (error: unknown) {
+            toast.error(error instanceof Error ? error.message : "Something went wrong. Please try again.");
         } finally {
             setIsPending(false);
         }
@@ -148,7 +163,7 @@ export function Reviews() {
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.2 }}
                             className="fixed inset-0 z-[200] bg-black/60 backdrop-blur-sm"
-                            onClick={() => setShowForm(false)}
+                            onClick={closeReviewDialog}
                         />
                         {/* Dialog */}
                         <motion.div
@@ -162,14 +177,18 @@ export function Reviews() {
                                 onSubmit={handleSubmit}
                                 onClick={(e) => e.stopPropagation()}
                                 className="w-full max-w-xl rounded-3xl border border-border bg-card backdrop-blur-[24px] p-6 sm:p-8 space-y-6 shadow-2xl pointer-events-auto max-h-[90vh] overflow-y-auto"
+                                role="dialog"
+                                aria-modal="true"
+                                aria-labelledby="review-dialog-title"
                             >
                                 {/* Header */}
                                 <div className="flex items-center justify-between">
-                                    <h3 className="text-xl font-bold tracking-tight">Share your experience</h3>
+                                    <h3 id="review-dialog-title" className="text-xl font-bold tracking-tight">Share your experience</h3>
                                     <button
                                         type="button"
-                                        onClick={() => setShowForm(false)}
+                                        onClick={closeReviewDialog}
                                         className="p-2 rounded-full hover:bg-muted transition-colors cursor-pointer"
+                                        aria-label="Close review form"
                                     >
                                         <X className="w-4 h-4 text-muted-foreground" />
                                     </button>
@@ -177,24 +196,24 @@ export function Reviews() {
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="flex flex-col gap-1.5">
-                                        <label htmlFor="reviewerName" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/70 ml-1 font-sans">Name</label>
+                                        <label htmlFor="reviewerName" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground ml-1 font-sans">Name</label>
                                         <input
                                             type="text"
                                             id="reviewerName"
                                             placeholder="John Doe"
-                                            className="w-full bg-muted border border-border rounded-2xl px-5 py-4 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-ring transition-colors font-sans"
+                                            className="w-full bg-muted border border-border rounded-2xl px-5 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring transition-colors font-sans"
                                             value={formData.reviewerName}
                                             onChange={(e) => setFormData({ ...formData, reviewerName: e.target.value })}
                                             required
                                         />
                                     </div>
                                     <div className="flex flex-col gap-1.5">
-                                        <label htmlFor="company" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/70 ml-1 font-sans">Company / Role</label>
+                                        <label htmlFor="company" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground ml-1 font-sans">Company / Role</label>
                                         <input
                                             type="text"
                                             id="company"
                                             placeholder="CEO at TechCorp (Optional)"
-                                            className="w-full bg-muted border border-border rounded-2xl px-5 py-4 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-ring transition-colors font-sans"
+                                            className="w-full bg-muted border border-border rounded-2xl px-5 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring transition-colors font-sans"
                                             value={formData.company}
                                             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                                         />
@@ -202,7 +221,7 @@ export function Reviews() {
                                 </div>
 
                                 <div className="flex flex-col gap-2">
-                                    <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/70 ml-1 font-sans">Rating</span>
+                                    <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground ml-1 font-sans">Rating</span>
                                     <div className="flex items-center gap-2">
                                         {[1, 2, 3, 4, 5].map((n) => (
                                             <button
@@ -210,6 +229,8 @@ export function Reviews() {
                                                 type="button"
                                                 onClick={() => setFormData({ ...formData, rating: n })}
                                                 className="transition-transform active:scale-95 cursor-pointer"
+                                                aria-label={`${n} star${n === 1 ? "" : "s"}`}
+                                                aria-pressed={formData.rating === n}
                                             >
                                                 <Star className={`w-8 h-8 ${n <= formData.rating ? "fill-yellow-400 text-yellow-400" : "text-border"}`} />
                                             </button>
@@ -218,29 +239,29 @@ export function Reviews() {
                                 </div>
 
                                 <div className="flex flex-col gap-1.5">
-                                    <label htmlFor="content" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground/70 ml-1 font-sans">Review</label>
+                                    <label htmlFor="content" className="text-xs font-semibold uppercase tracking-widest text-muted-foreground ml-1 font-sans">Review</label>
                                     <textarea
                                         id="content"
                                         placeholder="Write your detailed review here..."
                                         rows={4}
-                                        className="w-full bg-muted border border-border rounded-2xl px-5 py-4 text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-ring transition-colors resize-none font-sans"
+                                        className="w-full bg-muted border border-border rounded-2xl px-5 py-4 text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-ring transition-colors resize-none font-sans"
                                         value={formData.content}
                                         onChange={(e) => setFormData({ ...formData, content: e.target.value })}
                                         required
                                     ></textarea>
                                 </div>
 
-                                <div className="flex justify-center">
-                                    <ReCAPTCHA
-                                        ref={recaptchaRef}
-                                        sitekey={process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || ""}
-                                        theme={mounted ? (resolvedTheme === 'dark' ? 'dark' : 'light') : 'dark'}
+                                {recaptchaSiteKey && <div className="flex justify-center">
+                                    <Captcha
+                                        siteKey={recaptchaSiteKey}
+                                        theme={resolvedTheme === "light" ? "light" : "dark"}
+                                        onChange={setRecaptchaToken}
                                     />
-                                </div>
+                                </div>}
 
                                 <button
                                     type="submit"
-                                    disabled={isPending}
+                                    disabled={isPending || !recaptchaSiteKey}
                                     className="w-full bg-accent text-accent-foreground h-14 flex items-center justify-center rounded-full text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:scale-[1.02] disabled:opacity-50 disabled:hover:scale-100 cursor-pointer font-sans"
                                 >
                                     {isPending ? "Submitting..." : "Submit Review"}
@@ -274,8 +295,8 @@ export function Reviews() {
                 </div>
             ) : (
                 <div className="text-center py-12 rounded-3xl border border-border bg-card backdrop-blur-[24px]">
-                    <MessageSquare className="w-10 h-10 text-muted-foreground/60 mx-auto mb-4" />
-                    <p className="text-muted-foreground/80">No reviews displayed yet. Be the first to write a review!</p>
+                    <MessageSquare className="w-10 h-10 text-muted-foreground mx-auto mb-4" />
+                    <p className="text-muted-foreground">No reviews displayed yet. Be the first to write a review!</p>
                 </div>
             )}
         </section>

@@ -2,36 +2,20 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useState, useEffect } from "react";
+import type { SiteContent } from "@/lib/default-content";
 
-export function Hero() {
+interface HeroProps {
+    content: SiteContent["hero"];
+}
+
+export function Hero({ content }: HeroProps) {
     const customEasing: [number, number, number, number] = [0.22, 1, 0.36, 1];
-    const [content, setContent] = useState<{
-        name: string; tagline: string; badge: string;
-        ctaPrimary: { label: string; href: string };
-        ctaSecondary: { label: string; href: string };
-        profileImage: string;
-    } | null>(null);
-
-    useEffect(() => {
-        fetch("/api/content").then(r => r.json()).then(d => setContent(d.content?.hero || null)).catch(() => {});
-    }, []);
-
-    if (!content) {
-        return (
-            <section id="about" className="py-24 px-4 sm:px-6 md:py-32 md:px-12 lg:px-20 relative flex min-h-[90vh] flex-col items-center justify-center text-center">
-                <div className="h-32 w-32 md:h-40 md:w-40 rounded-full bg-muted animate-pulse" />
-                <div className="h-12 w-64 bg-muted rounded-xl animate-pulse mt-8" />
-                <div className="h-6 w-80 bg-muted rounded-lg animate-pulse mt-4" />
-            </section>
-        );
-    }
 
     return (
-        <section id="about" className="py-24 px-4 sm:px-6 md:py-32 md:px-12 lg:px-20 relative flex min-h-[90vh] flex-col items-center justify-center text-center">
+        <section className="py-24 px-4 sm:px-6 md:py-32 md:px-12 lg:px-20 relative flex min-h-[90vh] flex-col items-center justify-center text-center">
             <motion.div
-                initial={{ opacity: 0, scale: 0.8, filter: "blur(20px)" }}
-                animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.2, ease: customEasing }}
                 className="relative mb-8 h-32 w-32 md:h-40 md:w-40 rounded-full"
             >
@@ -46,8 +30,8 @@ export function Hero() {
             </motion.div>
 
             <motion.h1
-                initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.2, delay: 0.2, ease: customEasing }}
                 className="bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent mb-6 text-5xl font-black tracking-tighter sm:text-7xl md:text-8xl lg:text-[10rem] leading-[1]"
                 dangerouslySetInnerHTML={{ __html: content.name }}

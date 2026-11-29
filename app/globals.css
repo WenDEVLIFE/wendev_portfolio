@@ -26,7 +26,7 @@
   --accent: #ffffff;
   --accent-foreground: #000000;
   --muted: #111111;
-  --muted-foreground: #888888;
+  --muted-foreground: #a3a3a3;
   --border: rgba(255, 255, 255, 0.06);
   --card: rgba(255, 255, 255, 0.02);
   --glass: rgba(255, 255, 255, 0.02);
@@ -36,6 +36,36 @@
   --toast-bg: #171717;
   --toast-fg: #fff;
   --toast-border: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes background-orbit-one {
+  50% { transform: translate3d(6rem, -3rem, 0) scale(1.15); }
+}
+
+@keyframes background-orbit-two {
+  50% { transform: translate3d(-6rem, 5rem, 0) scale(1.15); }
+}
+
+@keyframes background-orbit-three {
+  50% { transform: translate3d(-5rem, -5rem, 0) scale(0.9); }
+}
+
+@media (min-width: 768px) {
+  .background-orb { will-change: transform; }
+  .background-orb-one { animation: background-orbit-one 20s ease-in-out infinite; }
+  .background-orb-two { animation: background-orbit-two 25s ease-in-out infinite; }
+  .background-orb-three { animation: background-orbit-three 18s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @theme inline {

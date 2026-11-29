@@ -53,6 +53,15 @@ export function Projects() {
             .catch(() => {});
     }, []);
 
+    useEffect(() => {
+        if (!selectedImage) return;
+        const closeOnEscape = (event: KeyboardEvent) => {
+            if (event.key === "Escape") setSelectedImage(null);
+        };
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [selectedImage]);
+
     const availableSections = useMemo(() => {
         const used = new Set(projects.map(p => p.section).filter(Boolean) as string[]);
         return ["All", ...PROJECT_SECTIONS.filter(s => used.has(s))];
@@ -102,6 +111,15 @@ export function Projects() {
                         <div
                             className="relative aspect-[16/10] overflow-hidden cursor-zoom-in"
                             onClick={() => project.image && setSelectedImage(project.image)}
+                            onKeyDown={(event) => {
+                                if (project.image && (event.key === "Enter" || event.key === " ")) {
+                                    event.preventDefault();
+                                    setSelectedImage(project.image);
+                                }
+                            }}
+                            role={project.image ? "button" : undefined}
+                            tabIndex={project.image ? 0 : undefined}
+                            aria-label={project.image ? `View ${project.name} image` : undefined}
                         >
                             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent dark:from-black/80 dark:via-black/20 dark:to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none" />
                             {project.image ? (
@@ -113,7 +131,7 @@ export function Projects() {
                                 />
                             ) : (
                                 <div className="flex h-full items-center justify-center p-8 z-0 relative">
-                                    <span className="text-muted-foreground/60 font-mono text-xs uppercase tracking-widest">{project.name}</span>
+                                    <span className="text-muted-foreground font-mono text-xs uppercase tracking-widest">{project.name}</span>
                                 </div>
                             )}
                             <div className="absolute top-4 left-4 z-20 flex gap-2">
@@ -173,10 +191,14 @@ export function Projects() {
                         exit={{ opacity: 0 }}
                         onClick={() => setSelectedImage(null)}
                         className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 dark:bg-black/90 p-4 md:p-8 backdrop-blur-sm cursor-zoom-out"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Project image preview"
                     >
                         <button
                             onClick={() => setSelectedImage(null)}
                             className="absolute top-6 right-6 z-[110] p-2 bg-muted hover:bg-muted/80 rounded-full text-foreground transition-colors"
+                            aria-label="Close project image preview"
                         >
                             <X className="w-6 h-6" />
                         </button>

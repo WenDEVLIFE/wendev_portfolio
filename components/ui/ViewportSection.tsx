@@ -35,8 +35,14 @@ export function ViewportSection({ children, minHeight, label }: ViewportSectionP
     }, [shouldRender]);
 
     return (
-        <div ref={markerRef} style={{ minHeight }} aria-label={shouldRender ? undefined : `Loading ${label}`}>
-            {shouldRender ? children : <div className="w-full" style={{ minHeight }} aria-hidden="true" />}
+        <div ref={markerRef} style={{ minHeight }} aria-busy={shouldRender ? undefined : true}>
+            {shouldRender ? (
+                children
+            ) : (
+                <div className="w-full" style={{ minHeight }}>
+                    <span className="sr-only">Loading {label}</span>
+                </div>
+            )}
         </div>
     );
 }

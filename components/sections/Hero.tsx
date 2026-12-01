@@ -8,6 +8,8 @@ interface HeroProps {
     content: SiteContent["hero"];
 }
 
+
+
 export function Hero({ content }: HeroProps) {
     const customEasing: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -34,6 +36,9 @@ export function Hero({ content }: HeroProps) {
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.2, delay: 0.2, ease: customEasing }}
+                initial={false}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.6, ease: customEasing }}
                 className="bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent mb-6 text-5xl font-black tracking-tighter sm:text-7xl md:text-8xl lg:text-[10rem] leading-[1]"
                 dangerouslySetInnerHTML={{ __html: content.name }}
             />
@@ -62,4 +67,5 @@ export function Hero({ content }: HeroProps) {
             </motion.div>
         </section>
     );
+
 }

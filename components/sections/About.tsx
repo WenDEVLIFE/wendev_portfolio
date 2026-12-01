@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { Cpu, Globe, ChevronRight, CheckCircle2, Handshake, DollarSign, MessageCircle } from "lucide-react";
 
 const TECH_STACK = [
@@ -53,11 +50,7 @@ export function About() {
             </div>
             <div className="grid grid-cols-1 gap-4 md:grid-cols-4 md:grid-rows-2">
                 {/* Why Choose Me — Values Card */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.6 }}
+                <div
                     className="rounded-3xl border border-border bg-card backdrop-blur-[24px] p-8 transition-all duration-500 hover:border-border/80 hover:bg-card relative col-span-1 flex flex-col overflow-hidden md:col-span-2 md:row-span-2 group"
                 >
                     <div>
@@ -81,14 +74,10 @@ export function About() {
                             </div>
                         ))}
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Tech Stack Card */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.6, delay: 0.1 }}
+                <div
                     className="rounded-3xl border border-border bg-card backdrop-blur-[24px] p-8 transition-all duration-500 hover:border-border/80 hover:bg-card col-span-1 md:col-span-2 group"
                 >
                     <div className="flex justify-between items-start mb-8">
@@ -107,14 +96,10 @@ export function About() {
                             </div>
                         ))}
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Achievement Card */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.6, delay: 0.2 }}
+                <div
                     className="rounded-3xl border border-border bg-card backdrop-blur-[24px] p-8 transition-all duration-500 hover:border-border/80 hover:bg-card col-span-1 flex flex-col justify-between group"
                 >
                     <Globe className="h-6 w-6 text-muted-foreground transition-colors group-hover:text-foreground" />
@@ -122,14 +107,10 @@ export function About() {
                         <div className="text-5xl font-black tracking-tighter mb-2">10+</div>
                         <div className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Production Apps</div>
                     </div>
-                </motion.div>
+                </div>
 
                 {/* Links Card */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-100px" }}
-                    transition={{ duration: 0.6, delay: 0.3 }}
+                <div
                     className="rounded-3xl border border-border bg-card backdrop-blur-[24px] p-8 transition-all duration-500 hover:border-border/80 hover:bg-card col-span-1 flex flex-col justify-center"
                 >
                     <div className="space-y-6">
@@ -143,7 +124,7 @@ export function About() {
                             <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                         </a>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

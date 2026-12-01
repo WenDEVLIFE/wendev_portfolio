@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { SiteContent } from "@/lib/default-content";
@@ -81,13 +80,8 @@ export function Navbar({ content }: NavbarProps) {
             </button>
 
             {/* Mobile Dropdown */}
-            <AnimatePresence>
-                {isMobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                        transition={{ duration: 0.2 }}
+            {isMobileMenuOpen && (
+                    <div
                         className="absolute left-0 top-[calc(100%+12px)] w-full rounded-[2rem] border border-border bg-white/95 dark:bg-black/95 p-6 backdrop-blur-2xl shadow-2xl md:hidden"
                         id="mobile-navigation"
                     >
@@ -106,9 +100,8 @@ export function Navbar({ content }: NavbarProps) {
                                 </button>
                             )}
                         </div>
-                    </motion.div>
+                    </div>
                 )}
-            </AnimatePresence>
         </nav>
     );
 }

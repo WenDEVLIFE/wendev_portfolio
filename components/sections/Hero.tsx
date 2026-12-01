@@ -8,8 +8,6 @@ interface HeroProps {
     content: SiteContent["hero"];
 }
 
-
-
 export function Hero({ content }: HeroProps) {
     const customEasing: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -33,9 +31,6 @@ export function Hero({ content }: HeroProps) {
             </motion.div>
 
             <motion.h1
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.2, delay: 0.2, ease: customEasing }}
                 initial={false}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ duration: 0.6, ease: customEasing }}

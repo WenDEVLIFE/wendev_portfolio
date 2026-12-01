@@ -4,7 +4,6 @@ import { Background } from "@/components/ui/Background";
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
 import { LazySections } from "@/components/ui/LazySections";
-import { getSiteContent } from "@/lib/site-content";
 
 export const revalidate = 60;
 import { getAdminDb } from "@/lib/firebase-admin";

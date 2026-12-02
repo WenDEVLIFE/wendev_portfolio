@@ -1,4 +1,4 @@
-import { Code2 } from "lucide-react";
+import { CodeIcon } from "@solar-icons/react/linear/code";
 import type { SiteContent } from "@/lib/default-content";
 
 interface FooterProps {
@@ -6,15 +6,18 @@ interface FooterProps {
 }
 
 export function Footer({ content }: FooterProps) {
+    const links = content.links.some(link => link.href === "https://www.facebook.com/WenDevLife")
+        ? content.links
+        : [...content.links, { label: "Facebook", href: "https://www.facebook.com/WenDevLife" }];
 
     return (
-        <footer className="mx-auto max-w-7xl mb-8 flex flex-col items-center justify-between gap-6 px-6 py-8 text-xs font-medium uppercase tracking-widest text-muted-foreground md:flex-row text-center md:text-left">
+        <footer className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 border-t border-border px-6 py-8 text-sm text-muted-foreground md:flex-row md:px-10 lg:px-16 text-center md:text-left">
             <div className="flex flex-col md:flex-row items-center gap-3">
-                <Code2 className="h-4 w-4 hidden md:block" />
+                <CodeIcon className="h-4 w-4 hidden md:block" />
                 <span>{content.copyright}</span>
             </div>
             <div className="flex flex-wrap justify-center gap-6 md:gap-8">
-                {content.links.map(link => (
+                {links.map(link => (
                     <a key={link.href} href={link.href} className="hover:text-foreground transition-colors">{link.label}</a>
                 ))}
             </div>

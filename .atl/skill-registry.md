@@ -4,6 +4,7 @@
 
 ## Sources scanned
 
+- .agents/skills
 - /Users/frouenmedinajr/.config/opencode/skills
 - /Users/frouenmedinajr/.gemini/skills
 - /Users/frouenmedinajr/.gemini/config/skills
@@ -21,6 +22,7 @@
 
 | Skill | Trigger / description | Scope | Path |
 | --- | --- | --- | --- |
+| `anti-ai-slop` | Create or refine frontend interfaces so they feel intentional, distinctive, and human-made instead of generic AI-generated UI. Use when a user asks for anti-slop design, a less AI-looking interface, or a strict visual critique and implementation pass. Includes a curated toolbox of vetted UI, motion, icon, typography, color, and data-viz libraries. | project | `/Volumes/MACSTORAGE/web/wendev_portfolio/.agents/skills/anti-ai-slop/SKILL.md` |
 | `branch-pr` | Create Gentle AI pull requests with issue-first checks. Trigger: creating, opening, or preparing PRs for review. | user | `/Users/frouenmedinajr/.config/opencode/skills/branch-pr/SKILL.md` |
 | `chained-pr` | Trigger: PRs over 400 lines, stacked PRs, review slices. Split oversized changes into chained PRs that protect review focus. | user | `/Users/frouenmedinajr/.config/opencode/skills/chained-pr/SKILL.md` |
 | `cognitive-doc-design` | Design docs that reduce cognitive load. Trigger: writing guides, READMEs, RFCs, onboarding, architecture, or review-facing docs. | user | `/Users/frouenmedinajr/.config/opencode/skills/cognitive-doc-design/SKILL.md` |
@@ -30,11 +32,13 @@
 | `imagegen` | Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas. | user | `/Users/frouenmedinajr/.codex/skills/.system/imagegen/SKILL.md` |
 | `issue-creation` | Create and triage GitHub issues from repository evidence. Trigger: issue creation, bug reports, feature requests, or issue approval. | user | `/Users/frouenmedinajr/.config/opencode/skills/issue-creation/SKILL.md` |
 | `judgment-day` | Trigger: judgment day, dual review, adversarial review, juzgar. Run explicit blind dual review with at most two scoped fix/re-judgment rounds. | user | `/Users/frouenmedinajr/.config/opencode/skills/judgment-day/SKILL.md` |
+| `nextjs-stack` | Use as the master reference for a full Next.js 16+ stack — Prisma 7, Better Auth, shadcn/ui, TanStack Form, Zustand. Not for core framework API details (use nextjs-16). | project | `/Volumes/MACSTORAGE/web/wendev_portfolio/.agents/skills/nextjs-stack/SKILL.md` |
 | `openai-docs` | API first-timers, Codex/Work Q&A. If the user already has an OpenAI API integration, skip this skill for API questions and use the developer docs. Read this skill before answering how Codex or ChatGPT Work behaves, where to find a feature, or how to configure or troubleshoot this app or coding agent. This includes conversation history, model and cache behavior, instruction precedence, permissions, and tool availability. Use for API onboarding only when the user is connecting to the OpenAI API for the first time. Skip action requests, such as scheduling an automation, and tasks fully answered by supplied text or data. | user | `/Users/frouenmedinajr/.codex/skills/.system/openai-docs/SKILL.md` |
 | `review-agent` | Perform a read-only, defect-first review of a specified code change and return every actionable finding. Use when another agent delegates review of uncommitted changes, a base-branch diff, a commit, or custom review instructions. | user | `/Users/frouenmedinajr/.codex/skills/.system/review-agent/SKILL.md` |
 | `skill-creator` | Trigger: new skills, agent instructions, documenting AI usage patterns. Create LLM-first skills with valid frontmatter. | user | `/Users/frouenmedinajr/.config/opencode/skills/skill-creator/SKILL.md` |
 | `skill-improver` | Trigger: improve skills, audit skills, refactor skills, skill quality. Audit and upgrade existing LLM-first skills. | user | `/Users/frouenmedinajr/.config/opencode/skills/skill-improver/SKILL.md` |
 | `skill-installer` | Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (including private repos). | user | `/Users/frouenmedinajr/.codex/skills/.system/skill-installer/SKILL.md` |
+| `ui-design-principles` | Applies UI visual hierarchy, spacing, typography, and interaction clarity for product interfaces. Use this skill when designing or critiquing UI layout and visual design quality. Do not use when/for data-chart encoding choices (use data-visualization) or React state architecture (use react-development). | project | `/Volumes/MACSTORAGE/web/wendev_portfolio/.agents/skills/ui-design-principles/SKILL.md` |
 | `work-unit-commits` | Plan commits as reviewable work units. Trigger: commit splitting, chained PRs, or keeping tests and docs with code. | user | `/Users/frouenmedinajr/.config/opencode/skills/work-unit-commits/SKILL.md` |
 
 ## Loading protocol

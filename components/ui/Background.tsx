@@ -1,12 +1,22 @@
 export function Background() {
     return (
-        <div className="fixed inset-0 -z-10 overflow-hidden bg-background pointer-events-none">
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] bg-[size:24px_24px] opacity-60 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] dark:bg-[linear-gradient(to_right,#ffffff0a_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0a_1px,transparent_1px)] dark:opacity-40" />
-            <div className="background-orb background-orb-one absolute -left-[10%] -top-[20%] h-[50vw] w-[50vw] rounded-full bg-emerald-500/[0.03] blur-[80px] dark:bg-emerald-500/10 md:blur-[120px]" />
-            <div className="background-orb background-orb-two absolute -right-[10%] top-[20%] h-[60vw] w-[60vw] rounded-full bg-indigo-500/[0.03] blur-[80px] dark:bg-indigo-500/10 md:blur-[120px]" />
-            <div className="background-orb background-orb-three absolute -bottom-[20%] left-[20%] h-[70vw] w-[70vw] rounded-full bg-purple-500/[0.03] blur-[80px] dark:bg-purple-500/10 md:blur-[120px]" />
-            <div className="absolute left-[50vw] top-[10vh] h-[80vh] w-[100vw] -translate-x-1/2 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.02)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.03)_0%,transparent_70%)]" />
-            <div className="noise opacity-20" />
+        <div className="fixed inset-0 -z-10 overflow-hidden bg-background" aria-hidden="true">
+            <div className="pointer-events-none absolute inset-0 block dark:hidden">
+                <div className="light-band-deep absolute -left-[22%] top-0 h-full w-[56%] -skew-x-[22deg] opacity-55" />
+                <div className="light-band-primary absolute -right-[20%] top-0 h-full w-[34%] skew-x-[-24deg] opacity-65" />
+                <div className="light-band-secondary absolute -right-[4%] top-[-8%] h-[42%] w-[26%] skew-x-[-24deg] opacity-60" />
+                <div className="absolute right-8 top-28 grid grid-cols-4 gap-3 opacity-30">
+                    {Array.from({ length: 12 }).map((_, index) => <span key={index} className="h-1.5 w-1.5 rounded-full bg-accent" />)}
+                </div>
+            </div>
+            <div className="pointer-events-none absolute inset-0 hidden dark:block">
+                <div className="blue-band-deep absolute -left-[22%] top-0 h-full w-[56%] -skew-x-[22deg] opacity-55" />
+                <div className="blue-band-primary absolute -right-[20%] top-0 h-full w-[34%] skew-x-[-24deg] opacity-65" />
+                <div className="blue-band-secondary absolute -right-[4%] top-[-8%] h-[42%] w-[26%] skew-x-[-24deg] opacity-35" />
+                <div className="absolute right-8 top-28 grid grid-cols-4 gap-3 opacity-30">
+                    {Array.from({ length: 12 }).map((_, index) => <span key={index} className="h-1.5 w-1.5 rounded-full bg-accent" />)}
+                </div>
+            </div>
         </div>
     );
 }

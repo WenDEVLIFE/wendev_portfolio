@@ -2,7 +2,10 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { HamburgerMenuIcon } from "@solar-icons/react/linear/hamburger-menu";
+import { CloseIcon } from "@solar-icons/react/linear/close";
+import { SunIcon } from "@solar-icons/react/linear/sun";
+import { MoonIcon } from "@solar-icons/react/linear/moon";
 import { useTheme } from "next-themes";
 import type { SiteContent } from "@/lib/default-content";
 
@@ -34,8 +37,8 @@ export function Navbar({ content }: NavbarProps) {
 
     return (
         <nav
-            className={`bg-card backdrop-blur-[24px] border border-border sticky top-6 z-50 mx-4 flex items-center justify-between rounded-full py-3 shadow-2xl shadow-black/20 dark:shadow-black/50 md:mx-auto ${
-                isScrolled ? "max-w-5xl px-4" : "max-w-[88rem] px-6"
+            className={`fixed inset-x-0 top-0 z-50 mx-auto flex min-h-16 w-full items-center justify-between border-b border-border bg-background px-4 py-4 transition-colors duration-300 sm:px-6 md:px-10 lg:px-16 ${
+                isScrolled ? "shadow-sm" : ""
             }`}
         >
             <div className="flex items-center">
@@ -59,11 +62,11 @@ export function Navbar({ content }: NavbarProps) {
                 {mounted && (
                     <button
                         onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-                        className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                        className="p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                         aria-label="Toggle theme"
                         title={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
                     >
-                        {resolvedTheme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                            {resolvedTheme === 'dark' ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
                     </button>
                 )}
             </div>
@@ -76,13 +79,13 @@ export function Navbar({ content }: NavbarProps) {
                 aria-expanded={isMobileMenuOpen}
                 aria-controls="mobile-navigation"
             >
-                {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                {isMobileMenuOpen ? <CloseIcon className="h-6 w-6" /> : <HamburgerMenuIcon className="h-6 w-6" />}
             </button>
 
             {/* Mobile Dropdown */}
             {isMobileMenuOpen && (
                     <div
-                        className="absolute left-0 top-[calc(100%+12px)] w-full rounded-[2rem] border border-border bg-white/95 dark:bg-black/95 p-6 backdrop-blur-2xl shadow-2xl md:hidden"
+                        className="absolute left-0 top-full w-full border-b border-border bg-background p-6 shadow-lg md:hidden"
                         id="mobile-navigation"
                     >
                         <div className="flex flex-col gap-6 text-center text-lg font-medium text-muted-foreground">
@@ -95,7 +98,7 @@ export function Navbar({ content }: NavbarProps) {
                                     className="flex items-center justify-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground transition-colors"
                                     aria-label={`Switch to ${resolvedTheme === "dark" ? "light" : "dark"} mode`}
                                 >
-                                    {resolvedTheme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+                                    {resolvedTheme === 'dark' ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
                                     {resolvedTheme === 'dark' ? 'Light Mode' : 'Dark Mode'}
                                 </button>
                             )}

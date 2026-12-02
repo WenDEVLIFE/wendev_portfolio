@@ -30,7 +30,7 @@ export default async function Home() {
     <>
       <Background />
       <Navbar content={content.nav} />
-      <main className="mx-auto max-w-[1920px] px-4 sm:px-6 md:px-8 lg:px-12 xl:px-20">
+      <main className="mx-auto max-w-[1920px] px-4 pt-16 sm:px-6 md:px-8 lg:px-12 xl:px-20">
         <Hero content={content.hero} />
         <About />
         <LazySections contactContent={content.contact} />

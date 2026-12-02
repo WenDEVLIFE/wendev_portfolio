@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, X, ChevronDown } from "lucide-react";
+import { ArrowRightUpIcon } from "@solar-icons/react/linear/arrow-right-up";
+import { CloseIcon } from "@solar-icons/react/linear/close";
+import { AltArrowDownIcon } from "@solar-icons/react/linear/alt-arrow-down";
 import { PROJECT_SECTIONS } from "@/lib/project-sections";
 
 interface Project {
@@ -75,10 +77,13 @@ export function Projects() {
     const displayed = showAll ? filtered : filtered.slice(0, INITIAL_COUNT);
 
     return (
-        <section id="projects" className="py-24 px-6 md:py-32 md:px-12 lg:px-32">
-            <div className="mb-20">
-                <h2 className="mb-4 text-4xl font-bold tracking-tighter md:text-5xl">Solutions That Drive Impact</h2>
-                <p className="text-muted-foreground text-lg">Web and mobile applications designed to solve real business problems.</p>
+        <section id="projects" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 md:px-10 md:py-32 lg:px-16">
+            <div className="mb-12 flex flex-col gap-4 border-b border-border pb-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+                <div>
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">02 / Selected work</p>
+                    <h2 className="font-display text-4xl leading-none tracking-[-0.03em] md:text-6xl">Solutions That Drive Impact</h2>
+                </div>
+                <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">Web and mobile applications designed to solve real business problems.</p>
             </div>
 
             {availableSections.length > 1 && (
@@ -106,7 +111,7 @@ export function Projects() {
                         initial={{ y: 24, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ duration: 0.6, delay: i * 0.05, ease: customEasing }}
-                        className="group rounded-[2rem] border border-border bg-card overflow-hidden hover:border-border/80 transition-all duration-500"
+                        className="group overflow-hidden border border-border bg-card transition-colors duration-300 hover:bg-muted"
                     >
                         <div
                             className="relative aspect-[16/10] overflow-hidden cursor-zoom-in"
@@ -121,7 +126,6 @@ export function Projects() {
                             tabIndex={project.image ? 0 : undefined}
                             aria-label={project.image ? `View ${project.name} image` : undefined}
                         >
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent dark:from-black/80 dark:via-black/20 dark:to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-700 pointer-events-none" />
                             {project.image ? (
                                 <Image
                                     src={project.image}
@@ -136,9 +140,9 @@ export function Projects() {
                                 </div>
                             )}
                             <div className="absolute top-4 left-4 z-20 flex gap-2">
-                                <span className="font-mono text-[10px] text-muted-foreground bg-black/50 dark:bg-black/70 px-2 py-1 rounded-full">0{i + 1}</span>
-                                {project.domain && <span className="font-mono text-[10px] text-muted-foreground bg-black/50 dark:bg-black/70 px-2 py-1 rounded-full">{project.domain}</span>}
-                                {project.section && <span className="font-mono text-[10px] text-muted-foreground bg-black/50 dark:bg-black/70 px-2 py-1 rounded-full">{project.section}</span>}
+                                <span className="border border-white/40 bg-black/70 px-2 py-1 text-[10px] text-white">0{i + 1}</span>
+                                {project.domain && <span className="border border-white/40 bg-black/70 px-2 py-1 text-[10px] text-white">{project.domain}</span>}
+                                {project.section && <span className="border border-white/40 bg-black/70 px-2 py-1 text-[10px] text-white">{project.section}</span>}
                             </div>
                         </div>
                         <div className="p-5 md:p-6">
@@ -148,7 +152,7 @@ export function Projects() {
                             </p>
                             <div className="flex flex-wrap gap-2 mb-5">
                                 {project.tags.map(tag => (
-                                    <div key={tag} className="flex items-center gap-1 rounded-full bg-muted border border-border px-2.5 py-1">
+                                    <div key={tag} className="flex items-center gap-1 border-b border-border px-1 py-1">
                                         {ICON_MAP[tag] && (
                                             <Image src={ICON_MAP[tag]} alt={tag} width={12} height={12} className="w-3 h-3" />
                                         )}
@@ -158,7 +162,7 @@ export function Projects() {
                             </div>
                             <a href={project.url} target="_blank" rel="noopener noreferrer" className="group/btn inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider transition-colors hover:text-muted-foreground">
                                 View Project
-                                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                                <ArrowRightUpIcon className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
                             </a>
                         </div>
                     </motion.div>
@@ -172,7 +176,7 @@ export function Projects() {
                         className="flex items-center gap-2 px-6 py-3 rounded-full bg-muted border border-border text-sm font-medium hover:bg-muted/80 transition-all"
                     >
                         {showAll ? "Show Less" : `View More (${filtered.length - INITIAL_COUNT} more)`}
-                        <ChevronDown className={`w-4 h-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
+                        <AltArrowDownIcon className={`w-4 h-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
                     </button>
                 </div>
             )}
@@ -191,7 +195,7 @@ export function Projects() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         onClick={() => setSelectedImage(null)}
-                        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 dark:bg-black/90 p-4 md:p-8 backdrop-blur-sm cursor-zoom-out"
+                        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 md:p-8 cursor-zoom-out"
                         role="dialog"
                         aria-modal="true"
                         aria-label="Project image preview"
@@ -201,14 +205,14 @@ export function Projects() {
                             className="absolute top-6 right-6 z-[110] p-2 bg-muted hover:bg-muted/80 rounded-full text-foreground transition-colors"
                             aria-label="Close project image preview"
                         >
-                            <X className="w-6 h-6" />
+                            <CloseIcon className="w-6 h-6" />
                         </button>
                         <motion.div
                             initial={{ scale: 0.9, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             exit={{ scale: 0.9, opacity: 0 }}
                             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                            className="relative w-full max-w-6xl aspect-[16/10] sm:aspect-video rounded-2xl md:rounded-[2rem] overflow-hidden"
+                            className="relative w-full max-w-6xl aspect-[16/10] overflow-hidden border border-white/20 sm:aspect-video"
                             onClick={(e) => e.stopPropagation()}
                         >
                             <Image

@@ -1,54 +1,17 @@
-/* Reviews horizontal scroll — continuous row animation */
+/* Reviews horizontal scroll */
 
 .reviews-scroll-viewport {
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     width: 100%;
-    mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 10%,
-        black 90%,
-        transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-        to right,
-        transparent 0%,
-        black 10%,
-        black 90%,
-        transparent 100%
-    );
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
 }
 
 .reviews-scroll-track {
     display: flex;
     gap: 1.5rem;
     width: max-content;
-    animation: scroll-reviews 30s linear infinite;
-}
-
-.reviews-scroll-viewport:hover .reviews-scroll-track {
-    animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .reviews-scroll-viewport {
-        overflow-x: auto;
-        mask-image: none;
-        -webkit-mask-image: none;
-    }
-
-    .reviews-scroll-track {
-        animation: none;
-    }
-}
-
-@keyframes scroll-reviews {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
 }
 
 /* Responsive card widths */

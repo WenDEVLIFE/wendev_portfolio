@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import { signOut } from "firebase/auth";
 import { getAuth } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
-import { LogOut, FolderKanban, MessageSquareText, Plus, Upload, Pencil, Star } from "lucide-react";
+import { LogoutIcon } from "@solar-icons/react/linear/logout";
+import { FolderKanbanIcon } from "@solar-icons/react/linear/folder-kanban";
+import { ChatSquareIcon } from "@solar-icons/react/linear/chat-square";
+import { AddIcon } from "@solar-icons/react/linear/add";
+import { UploadIcon } from "@solar-icons/react/linear/upload";
+import { PenNewSquareIcon } from "@solar-icons/react/linear/pen-new-square";
+import { StarIcon } from "@solar-icons/react/linear/star";
 import { toast } from "react-hot-toast";
 import { PROJECT_SECTIONS } from "@/lib/project-sections";
 
@@ -217,18 +223,18 @@ export default function AdminDashboardPage() {
             <div className="flex items-center justify-between mb-8">
                 <h1 className="text-2xl font-bold tracking-tight">Admin Dashboard</h1>
                 <button onClick={handleLogout} className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                    <LogOut className="w-4 h-4" /> Sign Out
+                    <LogoutIcon className="w-4 h-4" /> Sign Out
                 </button>
             </div>
 
             <div className="flex gap-4 mb-8">
                 <button onClick={() => setActiveTab("projects")}
                     className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "projects" ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
-                    <FolderKanban className="w-4 h-4" /> Projects ({projects.length})
+                    <FolderKanbanIcon className="w-4 h-4" /> Projects ({projects.length})
                 </button>
                 <button onClick={() => setActiveTab("reviews")}
                     className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "reviews" ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
-                    <MessageSquareText className="w-4 h-4" /> Reviews ({reviews.length})
+                    <ChatSquareIcon className="w-4 h-4" /> Reviews ({reviews.length})
                 </button>
             </div>
 
@@ -237,11 +243,11 @@ export default function AdminDashboardPage() {
                     <div className="flex gap-3 flex-wrap">
                         <button onClick={() => { cancelForm(); setShowForm(!showForm); if (!showForm) requestAnimationFrame(() => document.getElementById("project-form")?.scrollIntoView({ behavior: "smooth", block: "start" })); }}
                             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-muted text-sm font-medium hover:bg-muted/80 transition-colors">
-                            <Plus className="w-4 h-4" /> {showForm ? "Cancel" : "Add Project"}
+                            <AddIcon className="w-4 h-4" /> {showForm ? "Cancel" : "Add Project"}
                         </button>
                         <button onClick={seedProjects} disabled={seeding}
                             className="flex items-center gap-2 px-4 py-2 rounded-xl bg-muted border border-border text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                            <Upload className="w-4 h-4" /> {seeding ? "Seeding..." : "Seed Default Projects"}
+                            <UploadIcon className="w-4 h-4" /> {seeding ? "Seeding..." : "Seed Default Projects"}
                         </button>
                     </div>
 
@@ -308,7 +314,7 @@ export default function AdminDashboardPage() {
                             </div>
                             <div className="flex items-center gap-3 shrink-0 ml-4">
                                 <button onClick={() => startEdit(p)} className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors">
-                                    <Pencil className="w-3 h-3" /> Edit
+                                    <PenNewSquareIcon className="w-3 h-3" /> Edit
                                 </button>
                                 <button onClick={() => deleteProject(p.id)} className="text-xs text-red-400 hover:text-red-300 transition-colors">Delete</button>
                             </div>
@@ -326,7 +332,7 @@ export default function AdminDashboardPage() {
                 <div className="space-y-4">
                     <button onClick={() => setShowReviewForm(!showReviewForm)}
                         className="flex items-center gap-2 px-4 py-2 rounded-xl bg-muted text-sm font-medium hover:bg-muted/80 transition-colors">
-                        <Plus className="w-4 h-4" /> {showReviewForm ? "Cancel" : "Add Review"}
+                        <AddIcon className="w-4 h-4" /> {showReviewForm ? "Cancel" : "Add Review"}
                     </button>
 
                     {showReviewForm && (
@@ -343,7 +349,7 @@ export default function AdminDashboardPage() {
                                 <span className="text-sm text-muted-foreground">Rating:</span>
                                 {[1, 2, 3, 4, 5].map(n => (
                                     <button key={n} type="button" onClick={() => setReviewForm({ ...reviewForm, rating: n })}>
-                                        <Star className={`w-5 h-5 ${n <= reviewForm.rating ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground/30"}`} />
+                                        <StarIcon className={`w-5 h-5 ${n <= reviewForm.rating ? "fill-yellow-400 text-yellow-400" : "text-muted-foreground/30"}`} />
                                     </button>
                                 ))}
                             </div>

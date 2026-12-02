@@ -74,6 +74,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         links: [
             { label: "GitHub", href: "https://github.com/wendevlife" },
             { label: "LinkedIn", href: "https://linkedin.com/in/wendevlife" },
+            { label: "Facebook", href: "https://www.facebook.com/WenDevLife" },
         ],
     },
     contact: {

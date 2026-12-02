@@ -2,7 +2,10 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MessageSquare, X, Send, ChevronDown } from "lucide-react";
+import { ChatSquareIcon } from "@solar-icons/react/linear/chat-square";
+import { CloseIcon } from "@solar-icons/react/linear/close";
+import { SendSquareIcon } from "@solar-icons/react/linear/send-square";
+import { AltArrowDownIcon } from "@solar-icons/react/linear/alt-arrow-down";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -197,7 +200,7 @@ export function ChatBot({ initiallyOpen = false }: ChatBotProps) {
                         animate={{ x: 0 }}
                         exit={{ x: "100%" }}
                         transition={{ type: "spring", damping: 28, stiffness: 300 }}
-                        className="fixed top-0 right-0 z-[100] h-full w-full sm:w-[420px] bg-white/95 dark:bg-black/95 backdrop-blur-2xl border-l border-border flex flex-col shadow-2xl"
+                        className="fixed top-16 right-0 bottom-0 z-[100] w-full bg-background border-l border-border flex flex-col shadow-2xl sm:w-[420px]"
                         role="dialog"
                         aria-modal="true"
                         aria-label="AI assistant"
@@ -208,10 +211,10 @@ export function ChatBot({ initiallyOpen = false }: ChatBotProps) {
                             </div>
                             <button
                                 onClick={() => setIsOpen(false)}
-                                className="p-1.5 hover:bg-muted rounded-full transition-colors"
+                                className="flex min-h-11 min-w-11 items-center justify-center rounded-full p-2 hover:bg-muted transition-colors"
                                 aria-label="Close AI assistant"
                             >
-                                <X className="w-4 h-4 text-muted-foreground" />
+                                <CloseIcon className="w-4 h-4 text-muted-foreground" />
                             </button>
                         </div>
 
@@ -282,7 +285,7 @@ export function ChatBot({ initiallyOpen = false }: ChatBotProps) {
                                         <span className="text-muted-foreground mr-0.5">-=-</span>
                                         {model.label}
                                         <span className="text-muted-foreground ml-0.5">-=-</span>
-                                        <ChevronDown className={`w-3 h-3 transition-transform ${showModelPicker ? "rotate-180" : ""}`} />
+                                        <AltArrowDownIcon className={`w-3 h-3 transition-transform ${showModelPicker ? "rotate-180" : ""}`} />
                                     </button>
                                     <AnimatePresence>
                                         {showModelPicker && (
@@ -291,7 +294,7 @@ export function ChatBot({ initiallyOpen = false }: ChatBotProps) {
                                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                                 exit={{ opacity: 0, y: -4, scale: 0.95 }}
                                                 transition={{ duration: 0.15 }}
-                                                className="absolute left-0 bottom-full mb-2 w-40 bg-white/95 dark:bg-black/95 border border-border rounded-xl overflow-hidden shadow-2xl backdrop-blur-2xl z-50"
+                                                className="absolute left-0 bottom-full z-50 mb-2 w-40 overflow-hidden rounded-md border border-border bg-background shadow-2xl"
                                             >
                                                 {MODELS.map((m) => (
                                                     <button
@@ -334,7 +337,7 @@ export function ChatBot({ initiallyOpen = false }: ChatBotProps) {
                                     className="p-2.5 bg-accent text-accent-foreground rounded-xl disabled:opacity-50 transition-all hover:scale-105 active:scale-95 shrink-0"
                                     aria-label="Send message"
                                 >
-                                    <Send className="w-4 h-4" />
+                                    <SendSquareIcon className="w-4 h-4" />
                                 </button>
                             </form>
                         </div>
@@ -352,7 +355,7 @@ export function ChatBot({ initiallyOpen = false }: ChatBotProps) {
                 aria-expanded={isOpen}
                 aria-haspopup="dialog"
             >
-                <MessageSquare className="w-6 h-6" />
+                <ChatSquareIcon className="w-6 h-6" />
                 <span className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-background" />
             </motion.button>
         </>

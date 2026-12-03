@@ -45,7 +45,9 @@ export function Projects() {
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
     const [showAll, setShowAll] = useState(false);
     const [activeFilter, setActiveFilter] = useState<string>("All");
-    const INITIAL_COUNT = 5;
+    // Keep the initial desktop grid balanced: two complete rows instead of
+    // leaving the fifth card alone in the final row.
+    const INITIAL_COUNT = 6;
     const customEasing: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
     useEffect(() => {

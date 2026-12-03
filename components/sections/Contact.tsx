@@ -67,9 +67,9 @@ export function Contact({ content }: ContactProps) {
     };
 
     return (
-        <section id="contact" className="relative px-4 py-24 sm:px-6 md:px-12 md:py-32 lg:px-20">
-            <div className="mx-auto grid max-w-7xl overflow-hidden rounded-xl border border-border bg-card shadow-xl shadow-black/10 dark:shadow-black/30 lg:grid-cols-[1.08fr_0.92fr]">
-                <div className="p-6 sm:p-10 md:p-14 lg:p-16">
+        <section id="contact" className="relative border-y border-border py-24 sm:py-28 md:py-32">
+            <div className="mx-auto grid max-w-7xl lg:grid-cols-[1.08fr_0.92fr]">
+                <div className="px-4 sm:px-6 md:px-10 lg:px-16 lg:py-8">
                     <div className="mb-10 max-w-2xl">
                         <h2 className="font-display mb-5 max-w-xl text-4xl leading-[0.98] tracking-[-0.03em] text-foreground sm:text-5xl md:text-7xl">
                             {content.heading}

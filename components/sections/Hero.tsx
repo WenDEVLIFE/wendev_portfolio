@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { SiteContent } from "@/lib/default-content";
 
 interface HeroProps {
@@ -9,7 +10,22 @@ export function Hero({ content }: HeroProps) {
     return (
         <section className="mx-auto grid min-h-[calc(100svh-5rem)] max-w-7xl items-center gap-12 border-b border-border px-4 py-20 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:px-10 md:py-24 lg:px-16">
             <div className="order-2 md:order-1">
+                <nav aria-label="Breadcrumb" className="mb-5 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    <ol className="flex flex-wrap items-center gap-2">
+                        <li><Link href="/" className="underline underline-offset-4 hover:text-foreground">Home</Link></li>
+                        <li aria-hidden="true" className="text-border">/</li>
+                        <li aria-current="page" className="text-foreground">Full-Stack Development</li>
+                    </ol>
+                </nav>
                 <p className="mb-6 max-w-xl text-sm leading-relaxed text-muted-foreground">Wendev helps businesses plan, design, and build dependable web, mobile, and AI-enabled products that turn complex requirements into practical tools.</p>
+                <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    <span className="text-accent">Services</span>
+                    <span>Web development</span>
+                    <span aria-hidden="true" className="text-border">·</span>
+                    <span>Mobile apps</span>
+                    <span aria-hidden="true" className="text-border">·</span>
+                    <span>AI-enabled products</span>
+                </div>
                 <nav aria-label="Table of contents" className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     <span className="text-accent">On this page</span>
                     <a href="#about" className="underline underline-offset-4 hover:text-foreground">About</a>
@@ -45,7 +61,7 @@ export function Hero({ content }: HeroProps) {
                     <picture>
                         <Image
                             src={content.profileImage}
-                            alt="Frouen Medina Jr."
+                            alt="Frouen Medina Jr., full-stack developer in the Philippines"
                             width={433}
                             height={577}
                             sizes="(min-width: 768px) 35vw, 90vw"

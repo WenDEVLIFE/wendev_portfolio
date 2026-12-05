@@ -1,0 +1,20 @@
+{
+  "faqs": [
+    {
+      "question": "What services does Wendev provide?",
+      "answer": "Wendev provides full-stack web development, mobile app development, internal tools, and AI-enabled workflows. Frouen Medina Jr. can help with product discovery, interface implementation, backend services, integrations, and launch support."
+    },
+    {
+      "question": "Which technologies does Wendev use?",
+      "answer": "Common choices include Next.js, React, Node.js, Flutter, Python, Firebase, Supabase, PostgreSQL, and Docker. The technology is selected according to the product requirements rather than forcing every project into one stack."
+    },
+    {
+      "question": "How does a Wendev project start?",
+      "answer": "A project starts by defining the users and desired outcome, then choosing the smallest useful first release. From there the work moves through build, review, test, and improvement before launch."
+    },
+    {
+      "question": "How can I contact Wendev?",
+      "answer": "Send a short description of your goals, users, desired outcome, and timing through https://wendev.life/contact or email medinajrfrouen@gmail.com."
+    }
+  ]
+}

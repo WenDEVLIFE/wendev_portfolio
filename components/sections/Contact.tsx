@@ -114,13 +114,14 @@ export function Contact({ content }: ContactProps) {
                     </a>
                 </div>
 
-                <div className="relative min-h-[520px] overflow-hidden border-t border-border lg:min-h-full lg:border-l lg:border-t-0">
+                <figure className="relative min-h-[520px] overflow-hidden border-t border-border lg:min-h-full lg:border-l lg:border-t-0">
                     <picture>
-                        <Image src="/assets/profile/work.jpg" alt="Frouen Medina Jr. working as a full-stack developer" width={1536} height={2048} sizes="(min-width: 1024px) 42vw, 100vw" className="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-700 hover:scale-105 hover:grayscale-0" />
+                        <Image src="/assets/profile/work.jpg" alt="Frouen Medina Jr. reviewing a web application build at his desk" width={1536} height={2048} sizes="(min-width: 1024px) 42vw, 100vw" className="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-700 hover:scale-105 hover:grayscale-0" />
                     </picture>
-                    <div className="absolute inset-0 bg-black/45" />
-                    <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10">
+                    <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
+                    <figcaption className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10">
                         <p className="mb-4 max-w-sm text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Let&apos;s turn a good idea into something people love to use.</p>
+                        <span className="mb-4 block max-w-sm text-xs leading-relaxed text-white/70">Pictured: Frouen Medina Jr. reviewing a web application build at his desk.</span>
                         <div className="space-y-3">
                             {reasonsToReachOut.map((reason) => (
                                 <div key={reason} className="flex items-start gap-2 text-sm text-white/75">
@@ -129,8 +130,8 @@ export function Contact({ content }: ContactProps) {
                                 </div>
                             ))}
                         </div>
-                    </div>
-                </div>
+                    </figcaption>
+                </figure>
             </div>
         </section>
     );

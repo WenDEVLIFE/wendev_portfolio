@@ -124,7 +124,7 @@ export function Projects() {
                         transition={{ duration: 0.6, delay: i * 0.05, ease: customEasing }}
                         className="group overflow-hidden border border-border bg-card transition-colors duration-300 hover:bg-muted"
                     >
-                        <div
+                        <figure
                             className="relative aspect-[16/10] overflow-hidden cursor-zoom-in"
                             onClick={() => project.image && setSelectedImage(project.image)}
                             onKeyDown={(event) => {
@@ -141,7 +141,7 @@ export function Projects() {
                                 <picture className="absolute inset-0">
                                     <Image
                                         src={project.image}
-                                        alt={project.name}
+                                        alt={`${project.name} project screenshot by Wendev`}
                                         width={1600}
                                         height={1000}
                                         sizes="(min-width: 768px) 50vw, 100vw"
@@ -153,12 +153,15 @@ export function Projects() {
                                     <span className="text-muted-foreground font-mono text-xs uppercase tracking-widest">{project.name}</span>
                                 </div>
                             )}
+                            <figcaption className="sr-only">
+                                Screenshot of {project.name}: {project.description.replace(/\s+/g, " ").trim()}
+                            </figcaption>
                             <div className="absolute top-4 left-4 z-20 flex gap-2">
                                 <span className="border border-white/40 bg-black/70 px-2 py-1 text-[10px] text-white">0{i + 1}</span>
                                 {project.domain && <span className="border border-white/40 bg-black/70 px-2 py-1 text-[10px] text-white">{project.domain}</span>}
                                 {project.section && <span className="border border-white/40 bg-black/70 px-2 py-1 text-[10px] text-white">{project.section}</span>}
                             </div>
-                        </div>
+                        </figure>
                         <div className="p-5 md:p-6">
                             <h3 className="mb-3 text-xl md:text-2xl font-bold tracking-tight">{project.name}</h3>
                             <p className="mb-4 text-sm text-muted-foreground leading-relaxed font-light line-clamp-2">
@@ -231,7 +234,7 @@ export function Projects() {
                         >
                             <Image
                                 src={selectedImage}
-                                alt="Project full view"
+                                alt="Expanded screenshot of a Wendev project"
                                 width={1600}
                                 height={1000}
                                 sizes="(min-width: 1152px) 1152px, 100vw"

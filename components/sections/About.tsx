@@ -29,26 +29,31 @@ const VALUES = [
     {
         icon: CheckCircleIcon,
         title: "Follow Your Requirements",
-        description: "I listen first, build second. Every feature starts with understanding exactly what you need.",
+        description: "I listen first, build second. Every feature starts with a written goal, so scope stays honest and nothing gets built just because it looks impressive.",
     },
     {
         icon: HandShakeIcon,
         title: "Collaborate on Ideas",
-        description: "Your vision matters. I work alongside you — refining, suggesting, and shaping ideas together.",
+        description: "Your vision matters. I work alongside you — refining, suggesting, and shaping ideas together, so decisions stay yours while the tradeoffs stay visible.",
     },
     {
         icon: DollarIcon,
         title: "Respect Your Budget",
-        description: "No surprise costs. I negotiate fairly and deliver maximum value within what you can afford.",
+        description: "No surprise costs. I negotiate fairly, explain what each phase buys, and deliver maximum value within the budget you can actually approve.",
     },
     {
         icon: ChatRoundIcon,
         title: "Always Approachable",
-        description: "No question is too small. I keep communication open, clear, and free of technical jargon.",
+        description: "No question is too small. I keep communication open, clear, and free of technical jargon, with regular updates from kickoff through launch.",
     },
 ];
 
-export function About() {
+interface AboutProps {
+    reviewCount?: number;
+    averageRating?: number;
+}
+
+export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
     return (
         <section id="about" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 md:px-10 md:py-32 lg:px-16">
             <div className="mb-12 flex flex-col gap-4 border-b border-border pb-6 md:mb-16 md:flex-row md:items-end md:justify-between">
@@ -68,7 +73,7 @@ export function About() {
                             <HandShakeIcon className="h-5 w-5" />
                         </div>
                         <h3 className="mb-2 text-3xl font-bold tracking-tight">Why Choose Me</h3>
-                        <p className="text-muted-foreground text-sm mb-8">More than code — a partner for your project.</p>
+                        <p className="text-muted-foreground text-sm mb-8">More than code: a partner who listens, plans, builds, tests, and stays available after the first release.</p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
@@ -150,6 +155,14 @@ export function About() {
                 </div>
                 <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
                     <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help businesses turn complex ideas into dependable digital products that are easier to use, maintain, and grow. Wendev has delivered 10+ production apps, according to the <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
+                    <figure className="border-l border-accent pl-5">
+                        <blockquote className="font-display text-xl leading-snug tracking-[-0.01em] text-foreground md:text-2xl">
+                            &ldquo;I listen first, build second. Every feature starts with understanding exactly what you need, not with the framework I want to use.&rdquo;
+                        </blockquote>
+                        <figcaption className="mt-3 text-xs text-muted-foreground">
+                            &mdash; Frouen Medina Jr., full-stack developer at Wendev, explains the approach behind every engagement.
+                        </figcaption>
+                    </figure>
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">What does Wendev build?</h4>
@@ -196,14 +209,101 @@ export function About() {
                         <h3 id="trust-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Evidence you can review.</h3>
                     </div>
                     <div>
-                        <p className="text-sm leading-relaxed text-muted-foreground">Trust should come from verifiable work and clear expectations. Review the public project portfolio, read available client reviews, or open the CV and certificates archive before deciding whether Wendev is the right fit.</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">Trust should come from verifiable work and clear expectations. Review the public project portfolio, read the published client reviews and testimonials, or open the CV and certifications archive before deciding whether Wendev is the right fit. The review section is moderated, so only approved feedback appears on the page.</p>
                         <ul className="mt-6 grid gap-3 text-sm font-semibold sm:grid-cols-3">
                             <li><a className="underline underline-offset-4" href="/work">Public work</a></li>
                             <li><Link className="underline underline-offset-4" href="/#reviews">Client reviews</Link></li>
-                            <li><a className="underline underline-offset-4" href="https://drive.google.com/drive/u/2/folders/1E0Syh-hwKiPOon_cfONmJ9wIWMHWqGH8" target="_blank" rel="noopener noreferrer">CV &amp; certificates</a></li>
+                            <li><a className="underline underline-offset-4" href="https://drive.google.com/drive/u/2/folders/1E0Syh-hwKiPOon_cfONmJ9wIWMHWqGH8" target="_blank" rel="noopener noreferrer">CV &amp; certifications</a></li>
                         </ul>
                     </div>
                 </div>
+            </section>
+            <section className="mt-16 border-t border-border pt-12" aria-labelledby="at-a-glance-heading">
+                <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-start">
+                    <div>
+                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">At a glance</p>
+                        <h2 id="at-a-glance-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Wendev in numbers.</h2>
+                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">We reviewed our own public project portfolio and the approved reviews published on this site. Our data shows the figures below; they are not external estimates. The review count and average rating update as new feedback is approved.</p>
+                    </div>
+                    <div>
+                        <div className="overflow-x-auto">
+                            <table className="w-full border-collapse text-left text-sm">
+                                <caption className="sr-only">Wendev project data at a glance</caption>
+                                <thead>
+                                    <tr className="border-b border-border text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                                        <th scope="col" className="py-3 pr-4 font-semibold">Measure</th>
+                                        <th scope="col" className="py-3 pr-4 font-semibold">Value</th>
+                                        <th scope="col" className="py-3 font-semibold">Source</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {[
+                                        ["Production apps shipped", "10+ apps", "Public project portfolio"],
+                                        ["Core technologies in active use", `${TECH_STACK.length} technologies`, "Tech stack listed above"],
+                                        ["Product platforms", "3 platforms", "Web, mobile, and AI-enabled"],
+                                        ["Delivery steps", "4 steps", "Discovery, scope, build, launch"],
+                                        ["Review moderation", "100% manual approval", "No review appears before approval"],
+                                        ...(reviewCount > 0
+                                            ? [
+                                                ["Published client reviews", `${reviewCount} reviews`, "Approved reviews on this page"],
+                                                ["Average client rating", `${averageRating.toFixed(1)} / 5`, "Same approved reviews"],
+                                            ]
+                                            : []),
+                                    ].map(([measure, value, source]) => (
+                                        <tr key={measure} className="border-b border-border/70">
+                                            <th scope="row" className="py-3 pr-4 font-semibold text-foreground">{measure}</th>
+                                            <td className="py-3 pr-4 text-muted-foreground">{value}</td>
+                                            <td className="py-3 text-xs text-muted-foreground">{source}</td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                        <p className="mt-4 text-xs text-muted-foreground">Data reviewed <time dateTime="2026-12-05">5 December 2026</time>.</p>
+                    </div>
+                </div>
+            </section>
+            <section className="mt-16 border-t border-border pt-12" aria-labelledby="fit-heading">
+                <div className="mb-8 max-w-2xl">
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Choosing the right fit</p>
+                    <h2 id="fit-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Wendev vs. a larger agency</h2>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Both models can work. The difference is who does the work, how decisions are made, and how quickly scope can change when the product teaches you something new.</p>
+                </div>
+                <div className="overflow-x-auto">
+                    <table className="w-full border-collapse text-left text-sm">
+                        <caption className="sr-only">Comparison of Wendev and a larger agency</caption>
+                        <thead>
+                            <tr className="border-b border-border text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                                <th scope="col" className="py-3 pr-4 font-semibold">Consideration</th>
+                                <th scope="col" className="py-3 pr-4 font-semibold">Wendev</th>
+                                <th scope="col" className="py-3 font-semibold">Larger agency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr className="border-b border-border/70">
+                                <th scope="row" className="py-3 pr-4 font-semibold text-foreground">Who builds the work</th>
+                                <td className="py-3 pr-4 text-muted-foreground">Frouen, end to end</td>
+                                <td className="py-3 text-muted-foreground">A larger team with handoffs</td>
+                            </tr>
+                            <tr className="border-b border-border/70">
+                                <th scope="row" className="py-3 pr-4 font-semibold text-foreground">Communication</th>
+                                <td className="py-3 pr-4 text-muted-foreground">Direct, one decision-maker</td>
+                                <td className="py-3 text-muted-foreground">Account managers and multiple contacts</td>
+                            </tr>
+                            <tr className="border-b border-border/70">
+                                <th scope="row" className="py-3 pr-4 font-semibold text-foreground">Cost structure</th>
+                                <td className="py-3 pr-4 text-muted-foreground">One focused engagement</td>
+                                <td className="py-3 text-muted-foreground">Coordination and sales overhead</td>
+                            </tr>
+                            <tr>
+                                <th scope="row" className="py-3 pr-4 font-semibold text-foreground">Best fit</th>
+                                <td className="py-3 pr-4 text-muted-foreground">Teams that need a working first release fast</td>
+                                <td className="py-3 text-muted-foreground">Programs that need many specialists at once</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p className="mt-4 text-xs text-muted-foreground">This comparison describes the typical tradeoffs of each model, not a guarantee for every project.</p>
             </section>
             <section className="faq mt-16 border-t border-border pt-12" aria-labelledby="faq-heading">
                 <div className="mb-8 max-w-2xl">

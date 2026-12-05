@@ -37,9 +37,9 @@ function ReviewCard({ review, duplicate = false }: { review: Review; duplicate?:
                         />
                     ))}
                 </div>
-                <p className="text-muted-foreground font-light text-base leading-relaxed mb-6 italic">
+                <blockquote className="text-muted-foreground font-light text-base leading-relaxed mb-6 italic">
                     &ldquo;{review.content}&rdquo;
-                </p>
+                </blockquote>
             </div>
             <div className="border-t border-border/50 pt-4 flex items-center justify-between">
                 <div>
@@ -48,9 +48,12 @@ function ReviewCard({ review, duplicate = false }: { review: Review; duplicate?:
                         <p className="text-xs text-muted-foreground mt-0.5">{review.company}</p>
                     )}
                 </div>
-                <span className="text-[10px] text-muted-foreground font-mono">
-                    {new Date(review.createdAt).toLocaleDateString(undefined, { year: "numeric", month: "short" })}
-                </span>
+                <time
+                    dateTime={review.createdAt}
+                    className="text-[10px] text-muted-foreground font-mono"
+                >
+                    {new Date(review.createdAt).toLocaleDateString("en-PH", { year: "numeric", month: "short", day: "numeric" })}
+                </time>
             </div>
         </div>
     );
@@ -184,7 +187,7 @@ export function Reviews() {
                 <div>
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">03 / Proof of work</p>
                     <h2 className="font-display mb-4 text-4xl leading-none tracking-[-0.03em] md:text-6xl">Client Reviews</h2>
-                    <p className="max-w-lg text-muted-foreground">Client reviews provide context about the collaboration behind the finished product: communication, technical judgment, reliability, and the ability to keep moving when requirements change. Read the available feedback, then contact me to discuss whether the working relationship fits your project.</p>
+                    <p className="max-w-lg text-muted-foreground">Client reviews and testimonials provide context about the collaboration behind the finished product: communication, technical judgment, reliability, and the ability to keep moving when requirements change. Every review is moderated before it appears. Read the available feedback, then contact me to discuss whether the working relationship fits your project.</p>
                 </div>
                 <button
                     onClick={() => setShowForm(true)}

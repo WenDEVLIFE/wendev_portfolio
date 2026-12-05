@@ -1,0 +1,41 @@
+{
+  "name": "Wendev",
+  "url": "https://wendev.life/",
+  "description": "Wendev is the independent full-stack development practice of Frouen Medina Jr., a developer in the Philippines building web, mobile, and AI-enabled products.",
+  "owner": {
+    "name": "Frouen Medina Jr.",
+    "role": "Full-stack developer",
+    "location": "Philippines",
+    "sameAs": [
+      "https://github.com/wendevlife",
+      "https://linkedin.com/in/wendevlife",
+      "https://www.facebook.com/WenDevLife"
+    ]
+  },
+  "services": [
+    "Web development with React, Next.js, and Node.js",
+    "Mobile app development with Flutter, Kotlin, and Swift",
+    "AI-enabled product development with Python and TensorFlow",
+    "Internal tools, integrations, and launch support"
+  ],
+  "technologies": [
+    "React",
+    "Next.js",
+    "Node.js",
+    "Flutter",
+    "Python",
+    "Firebase",
+    "Supabase",
+    "PostgreSQL",
+    "Docker",
+    "TensorFlow"
+  ],
+  "data": {
+    "productionApps": "10+",
+    "coreTechnologies": 15,
+    "productPlatforms": 3,
+    "deliverySteps": 4
+  },
+  "contact": "mailto:medinajrfrouen@gmail.com",
+  "lastUpdated": "2026-12-05"
+}

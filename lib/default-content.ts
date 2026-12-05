@@ -67,7 +67,7 @@ export const DEFAULT_CONTENT: SiteContent = {
         ],
         businessHours: "Mon - Fri, 8AM - 5PM PH Time",
         logo: "/assets/logo/WHITE-LOGO-PNG.png",
-        logoAlt: "Frouen Logo",
+        logoAlt: "Wendev logo — full-stack development by Frouen Medina Jr.",
     },
     footer: {
         copyright: "© 2026 Frouen Medina.",

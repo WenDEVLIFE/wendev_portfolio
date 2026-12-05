@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { CpuIcon } from "@solar-icons/react/linear/cpu";
 import { GlobeIcon } from "@solar-icons/react/linear/globe";
@@ -100,7 +99,7 @@ export function About() {
                     <div className="flex flex-wrap gap-3">
                         {TECH_STACK.map((tech) => (
                             <div key={tech.name} className="flex items-center gap-2 border-b border-border/70 py-2 pr-4 transition-colors hover:text-foreground">
-                                <Image src={tech.icon} alt={tech.name} width={16} height={16} className="w-4 h-4" />
+                                <span aria-hidden="true" className="h-4 w-4 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: `url(${tech.icon})` }} />
                                 <span className="text-xs font-semibold tracking-wide text-muted-foreground">
                                     {tech.name}
                                 </span>
@@ -150,7 +149,7 @@ export function About() {
                     <h3 id="about-wendev-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Software that makes business simpler.</h3>
                 </div>
                 <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
-                    <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help businesses turn complex ideas into dependable digital products that are easier to use, maintain, and grow.</p>
+                    <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help businesses turn complex ideas into dependable digital products that are easier to use, maintain, and grow. Wendev has delivered 10+ production apps, according to the <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">What does Wendev build?</h4>
@@ -159,7 +158,16 @@ export function About() {
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">How does a project start?</h4>
                             <p>We begin with your goals, constraints, and users, then shape the smallest useful solution before expanding it.</p>
+                            <ol className="mt-4 list-decimal space-y-1 pl-5 text-xs">
+                                <li>Define the users and desired outcome.</li>
+                                <li>Choose the smallest useful first release.</li>
+                                <li>Build, review, test, and improve.</li>
+                            </ol>
                         </div>
+                    </div>
+                    <div className="grid gap-2 text-xs sm:grid-cols-2">
+                        <p><strong className="text-foreground">Primary location:</strong> Philippines</p>
+                        <p><strong className="text-foreground">Project focus:</strong> Web, mobile, and AI-enabled products</p>
                     </div>
                     <dl className="grid gap-3 sm:grid-cols-2">
                         <div><dt className="font-semibold text-foreground">Web</dt><dd>React, Next.js, Node.js</dd></div>

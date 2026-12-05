@@ -93,6 +93,7 @@ export function Projects() {
                         <li>Responsive web and mobile delivery</li>
                         <li>Practical integrations and launch support</li>
                     </ul>
+                    <p className="mt-4 text-sm leading-relaxed">However, the best implementation is not always the most complex one. The goal is to choose an approach that keeps the product useful today while leaving room for responsible growth, testing, and future improvements.</p>
                 </div>
             </div>
 
@@ -167,7 +168,7 @@ export function Projects() {
                                 {project.tags.map(tag => (
                                     <div key={tag} className="flex items-center gap-1 border-b border-border px-1 py-1">
                                         {ICON_MAP[tag] && (
-                                            <Image src={ICON_MAP[tag]} alt={tag} width={12} height={12} className="w-3 h-3" />
+                                            <span aria-hidden="true" className="h-3 w-3 bg-contain bg-center bg-no-repeat" style={{ backgroundImage: `url(${ICON_MAP[tag]})` }} />
                                         )}
                                         <span className="text-[10px] font-semibold tracking-wide text-muted-foreground">{tag}</span>
                                     </div>

@@ -10,6 +10,13 @@ export function Hero({ content }: HeroProps) {
         <section className="mx-auto grid min-h-[calc(100svh-5rem)] max-w-7xl items-center gap-12 border-b border-border px-4 py-20 sm:px-6 md:grid-cols-[1.15fr_0.85fr] md:gap-16 md:px-10 md:py-24 lg:px-16">
             <div className="order-2 md:order-1">
                 <p className="mb-6 max-w-xl text-sm leading-relaxed text-muted-foreground">Wendev helps businesses plan, design, and build dependable web, mobile, and AI-enabled products that turn complex requirements into practical tools.</p>
+                <nav aria-label="Table of contents" className="mb-8 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    <span className="text-accent">On this page</span>
+                    <a href="#about" className="underline underline-offset-4 hover:text-foreground">About</a>
+                    <a href="#projects" className="underline underline-offset-4 hover:text-foreground">Work</a>
+                    <a href="#reviews" className="underline underline-offset-4 hover:text-foreground">Reviews</a>
+                    <a href="#contact" className="underline underline-offset-4 hover:text-foreground">Contact</a>
+                </nav>
                 <p className="mb-8 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
                     {content.badge} <span className="mx-2 text-accent">/</span> Independent developer
                 </p>

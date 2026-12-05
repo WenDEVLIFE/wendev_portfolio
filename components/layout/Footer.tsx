@@ -20,6 +20,7 @@ export function Footer({ content }: FooterProps) {
                 {links.map(link => (
                     <a key={link.href} href={link.href} className="hover:text-foreground transition-colors">{link.label}</a>
                 ))}
+                <a href="/privacy-policy" className="hover:text-foreground transition-colors">Privacy Policy</a>
             </div>
         </footer>
     );

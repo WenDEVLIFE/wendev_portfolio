@@ -184,7 +184,7 @@ export function Reviews() {
                 <div>
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">03 / Proof of work</p>
                     <h2 className="font-display mb-4 text-4xl leading-none tracking-[-0.03em] md:text-6xl">Client Reviews</h2>
-                    <p className="max-w-md text-muted-foreground">What clients and collaborators say about working with me.</p>
+                    <p className="max-w-lg text-muted-foreground">Client reviews provide context about the collaboration behind the finished product: communication, technical judgment, reliability, and the ability to keep moving when requirements change. Read the available feedback, then contact me to discuss whether the working relationship fits your project.</p>
                 </div>
                 <button
                     onClick={() => setShowForm(true)}

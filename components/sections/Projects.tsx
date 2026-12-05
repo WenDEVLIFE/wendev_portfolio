@@ -85,7 +85,7 @@ export function Projects() {
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">02 / Selected work</p>
                     <h2 className="font-display text-4xl leading-none tracking-[-0.03em] md:text-6xl">Solutions That Drive Impact</h2>
                 </div>
-                <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">Web and mobile applications designed to solve real business problems.</p>
+                <p className="max-w-lg text-sm leading-relaxed text-muted-foreground">This portfolio shows selected web, mobile, and application work built around real business needs. Each project balances a clear user experience with maintainable engineering, measurable constraints, and the integrations required for the product to work beyond a demo.</p>
             </div>
 
             {availableSections.length > 1 && (

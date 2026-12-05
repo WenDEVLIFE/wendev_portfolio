@@ -116,6 +116,7 @@ export function About() {
                     <div>
                         <div className="font-display text-5xl mb-2">10+</div>
                         <div className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Production Apps</div>
+                        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">According to Wendev&apos;s <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
                     </div>
                 </div>
 
@@ -158,11 +159,23 @@ export function About() {
                             <p>We begin with your goals, constraints, and users, then shape the smallest useful solution before expanding it.</p>
                         </div>
                     </div>
-                    <ul className="grid gap-2 sm:grid-cols-2" aria-label="Wendev capabilities">
-                        <li><strong className="text-foreground">Web:</strong> React, Next.js, Node.js</li>
-                        <li><strong className="text-foreground">Mobile:</strong> Flutter, Kotlin, Swift</li>
-                        <li><strong className="text-foreground">AI:</strong> Python, TensorFlow, data workflows</li>
-                        <li><strong className="text-foreground">Cloud:</strong> Firebase, Supabase, Docker</li>
+                    <dl className="grid gap-3 sm:grid-cols-2">
+                        <div><dt className="font-semibold text-foreground">Web</dt><dd>React, Next.js, Node.js</dd></div>
+                        <div><dt className="font-semibold text-foreground">Mobile</dt><dd>Flutter, Kotlin, Swift</dd></div>
+                        <div><dt className="font-semibold text-foreground">AI</dt><dd>Python, TensorFlow, data workflows</dd></div>
+                        <div><dt className="font-semibold text-foreground">Cloud</dt><dd>Firebase, Supabase, Docker</dd></div>
+                    </dl>
+                </div>
+            </section>
+            <section className="mt-16 border-t border-border pt-12" aria-labelledby="key-takeaways-heading">
+                <div className="max-w-2xl">
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Summary</p>
+                    <h3 id="key-takeaways-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Key takeaways</h3>
+                    <ul className="mt-6 grid gap-3 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
+                        <li>Wendev is led by Frouen Medina Jr., a full-stack developer in the Philippines.</li>
+                        <li>The practice builds web, mobile, internal, and AI-enabled products.</li>
+                        <li>Projects begin with goals, users, constraints, and a focused first release.</li>
+                        <li>Technology choices follow the product needs, budget, and long-term maintenance plan.</li>
                     </ul>
                 </div>
             </section>

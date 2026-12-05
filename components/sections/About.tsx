@@ -166,6 +166,31 @@ export function About() {
                     </ul>
                 </div>
             </section>
+            <section className="faq mt-16 border-t border-border pt-12" aria-labelledby="faq-heading">
+                <div className="mb-8 max-w-2xl">
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">FAQ / Start here</p>
+                    <h3 id="faq-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Questions clients ask before we build.</h3>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">These answers explain how Wendev approaches web, mobile, and AI-enabled product work. Every engagement is shaped around the project, so the right solution depends on your users, timeline, and constraints.</p>
+                </div>
+                <div className="grid gap-3 md:grid-cols-2">
+                    <details className="border border-border bg-card p-5" open>
+                        <summary className="cursor-pointer font-semibold text-foreground">What services does Wendev provide?</summary>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Wendev provides full-stack web development, mobile app development, internal tools, and AI-enabled workflows. I can help with product discovery, interface implementation, backend services, integrations, and launch support.</p>
+                    </details>
+                    <details className="border border-border bg-card p-5">
+                        <summary className="cursor-pointer font-semibold text-foreground">How long does a project take?</summary>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Timeline depends on scope, content readiness, integrations, and review cycles. We start by defining a small, useful first release; however, a larger platform or regulated workflow needs more planning and testing.</p>
+                    </details>
+                    <details className="border border-border bg-card p-5">
+                        <summary className="cursor-pointer font-semibold text-foreground">Which technologies do you use?</summary>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Common choices include Next.js, React, Node.js, Flutter, Python, Firebase, Supabase, PostgreSQL, and Docker. The technology is selected according to the product requirements rather than forcing every project into one stack.</p>
+                    </details>
+                    <details className="border border-border bg-card p-5">
+                        <summary className="cursor-pointer font-semibold text-foreground">How can I start a project?</summary>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Send a short description of your goals, users, desired outcome, and timing through the <a className="text-foreground underline" href="/contact">contact page</a>. I will review the context and reply with practical next steps.</p>
+                    </details>
+                </div>
+            </section>
         </section>
     );
 }

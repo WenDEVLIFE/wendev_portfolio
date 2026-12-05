@@ -44,7 +44,7 @@ export interface SiteContent {
 
 export const DEFAULT_CONTENT: SiteContent = {
     hero: {
-        name: "Frouen Medina Jr.<br />Full-Stack Developer",
+        name: "Full-Stack Developer<br />in the Philippines",
         tagline: "Frouen Medina Jr. is a full-stack developer in the Philippines who builds web, mobile, and AI-enabled products with Flutter, React, Node.js, Python, and cloud technologies.",
         badge: "Accepting New Clients",
         ctaPrimary: { label: "View Selected Work", href: "#projects" },
@@ -60,10 +60,10 @@ export const DEFAULT_CONTENT: SiteContent = {
     },
     nav: {
         links: [
-            { label: "About", href: "#about" },
-            { label: "Projects", href: "#projects" },
-            { label: "Reviews", href: "#reviews" },
-            { label: "Contact", href: "#contact" },
+            { label: "About", href: "/about" },
+            { label: "Work", href: "/work" },
+            { label: "Reviews", href: "/#reviews" },
+            { label: "Contact", href: "/contact" },
         ],
         businessHours: "Mon - Fri, 8AM - 5PM PH Time",
         logo: "/assets/logo/WHITE-LOGO-PNG.png",

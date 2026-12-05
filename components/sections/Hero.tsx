@@ -16,6 +16,7 @@ export function Hero({ content }: HeroProps) {
                     className="font-display max-w-4xl text-6xl leading-[0.9] tracking-[-0.045em] text-foreground sm:text-7xl md:text-8xl lg:text-[clamp(5rem,9vw,9.5rem)]"
                     dangerouslySetInnerHTML={{ __html: content.name }}
                 />
+                <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">By Frouen Medina Jr.</p>
                 <div className="mt-10 flex max-w-2xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
                     <p className="max-w-lg text-lg leading-relaxed text-muted-foreground md:text-xl">
                         {content.tagline}
@@ -36,9 +37,10 @@ export function Hero({ content }: HeroProps) {
                     <Image
                         src={content.profileImage}
                         alt="Frouen Medina Jr."
-                        fill
+                        width={433}
+                        height={577}
                         sizes="(min-width: 768px) 35vw, 90vw"
-                        className="object-cover grayscale transition duration-500 hover:grayscale-0"
+                        className="absolute inset-0 h-full w-full object-cover grayscale transition duration-500 hover:grayscale-0"
                         priority
                     />
                 </div>

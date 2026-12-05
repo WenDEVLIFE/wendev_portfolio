@@ -17,6 +17,10 @@ export function Footer({ content }: FooterProps) {
                 <span>{content.copyright}</span>
             </div>
             <div className="flex flex-wrap justify-center gap-6 md:gap-8">
+                <a href="/about" className="hover:text-foreground transition-colors">About</a>
+                <a href="/work" className="hover:text-foreground transition-colors">Work</a>
+                <a href="/contact" className="hover:text-foreground transition-colors">Contact</a>
+                <a href="/terms" className="hover:text-foreground transition-colors">Terms of Service</a>
                 {links.map(link => (
                     <a key={link.href} href={link.href} className="hover:text-foreground transition-colors">{link.label}</a>
                 ))}

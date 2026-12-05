@@ -115,7 +115,7 @@ export function Contact({ content }: ContactProps) {
                 </div>
 
                 <div className="relative min-h-[520px] overflow-hidden border-t border-border lg:min-h-full lg:border-l lg:border-t-0">
-                    <Image src="/assets/profile/work.jpg" alt="Frouen Medina Jr., full stack developer" fill sizes="(min-width: 1024px) 42vw, 100vw" className="object-cover object-center grayscale transition duration-700 hover:scale-105 hover:grayscale-0" />
+                    <Image src="/assets/profile/work.jpg" alt="Frouen Medina Jr. working as a full-stack developer" width={1536} height={2048} sizes="(min-width: 1024px) 42vw, 100vw" className="absolute inset-0 h-full w-full object-cover object-center grayscale transition duration-700 hover:scale-105 hover:grayscale-0" />
                     <div className="absolute inset-0 bg-black/45" />
                     <div className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10">
                         <p className="mb-4 max-w-sm text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Let&apos;s turn a good idea into something people love to use.</p>

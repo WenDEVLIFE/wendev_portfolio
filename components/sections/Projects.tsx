@@ -132,9 +132,10 @@ export function Projects() {
                                 <Image
                                     src={project.image}
                                     alt={project.name}
-                                    fill
+                                    width={1600}
+                                    height={1000}
                                     sizes="(min-width: 768px) 50vw, 100vw"
-                                    className="object-cover z-0 transition-transform duration-700 group-hover:scale-105"
+                                    className="absolute inset-0 h-full w-full object-cover z-0 transition-transform duration-700 group-hover:scale-105"
                                 />
                             ) : (
                                 <div className="flex h-full items-center justify-center p-8 z-0 relative">
@@ -219,10 +220,11 @@ export function Projects() {
                         >
                             <Image
                                 src={selectedImage}
-                                alt="Project Full View"
-                                fill
+                                alt="Project full view"
+                                width={1600}
+                                height={1000}
                                 sizes="(min-width: 1152px) 1152px, 100vw"
-                                className="object-contain bg-background/50"
+                                className="h-full w-full object-contain bg-background/50"
                                 quality={100}
                             />
                         </motion.div>

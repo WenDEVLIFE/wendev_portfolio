@@ -44,8 +44,8 @@ export interface SiteContent {
 
 export const DEFAULT_CONTENT: SiteContent = {
     hero: {
-        name: "Frouen<br />Medina Jr.",
-        tagline: "Passionate full stack developer with expertise in Flutter, React, Node.js, and cloud technologies.",
+        name: "Frouen Medina Jr.<br />Full-Stack Developer",
+        tagline: "Frouen Medina Jr. is a full-stack developer in the Philippines who builds web, mobile, and AI-enabled products with Flutter, React, Node.js, Python, and cloud technologies.",
         badge: "Accepting New Clients",
         ctaPrimary: { label: "View Selected Work", href: "#projects" },
         ctaSecondary: { label: "View CV & Certificates", href: "https://drive.google.com/drive/u/2/folders/1E0Syh-hwKiPOon_cfONmJ9wIWMHWqGH8" },

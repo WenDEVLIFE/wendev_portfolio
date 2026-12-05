@@ -35,15 +35,17 @@ export function Hero({ content }: HeroProps) {
 
             <div className="order-1 relative mx-auto w-full max-w-md md:order-2 md:max-w-none">
                 <div className="relative aspect-[4/5] overflow-hidden border border-foreground bg-muted">
-                    <Image
-                        src={content.profileImage}
-                        alt="Frouen Medina Jr."
-                        width={433}
-                        height={577}
-                        sizes="(min-width: 768px) 35vw, 90vw"
-                        className="absolute inset-0 h-full w-full object-cover grayscale transition duration-500 hover:grayscale-0"
-                        preload
-                    />
+                    <picture>
+                        <Image
+                            src={content.profileImage}
+                            alt="Frouen Medina Jr."
+                            width={433}
+                            height={577}
+                            sizes="(min-width: 768px) 35vw, 90vw"
+                            className="absolute inset-0 h-full w-full object-cover grayscale transition duration-500 hover:grayscale-0"
+                            preload
+                        />
+                    </picture>
                 </div>
                 <div className="absolute -bottom-4 -left-4 border border-accent bg-background px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-foreground">
                     Wendev / 2026

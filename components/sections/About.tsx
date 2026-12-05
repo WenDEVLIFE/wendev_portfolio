@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CpuIcon } from "@solar-icons/react/linear/cpu";
 import { GlobeIcon } from "@solar-icons/react/linear/globe";
 import { AltArrowRightIcon } from "@solar-icons/react/linear/alt-arrow-right";
@@ -178,6 +179,22 @@ export function About() {
                         <li>Projects begin with goals, users, constraints, and a focused first release.</li>
                         <li>Technology choices follow the product needs, budget, and long-term maintenance plan.</li>
                     </ul>
+                </div>
+            </section>
+            <section className="mt-16 border-t border-border pt-12" aria-labelledby="trust-heading">
+                <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-start">
+                    <div>
+                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Trust &amp; proof</p>
+                        <h3 id="trust-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Evidence you can review.</h3>
+                    </div>
+                    <div>
+                        <p className="text-sm leading-relaxed text-muted-foreground">Trust should come from verifiable work and clear expectations. Review the public project portfolio, read available client reviews, or open the CV and certificates archive before deciding whether Wendev is the right fit.</p>
+                        <ul className="mt-6 grid gap-3 text-sm font-semibold sm:grid-cols-3">
+                            <li><a className="underline underline-offset-4" href="/work">Public work</a></li>
+                            <li><Link className="underline underline-offset-4" href="/#reviews">Client reviews</Link></li>
+                            <li><a className="underline underline-offset-4" href="https://drive.google.com/drive/u/2/folders/1E0Syh-hwKiPOon_cfONmJ9wIWMHWqGH8" target="_blank" rel="noopener noreferrer">CV &amp; certificates</a></li>
+                        </ul>
+                    </div>
                 </div>
             </section>
             <section className="faq mt-16 border-t border-border pt-12" aria-labelledby="faq-heading">

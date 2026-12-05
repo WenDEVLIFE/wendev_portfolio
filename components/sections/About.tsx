@@ -141,6 +141,31 @@ export function About() {
                     </div>
                 </div>
             </div>
+            <section className="mt-16 grid gap-10 border-t border-border pt-12 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="about-wendev-heading">
+                <div>
+                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">About Wendev</p>
+                    <h3 id="about-wendev-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Software that makes business simpler.</h3>
+                </div>
+                <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
+                    <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help businesses turn complex ideas into dependable digital products that are easier to use, maintain, and grow.</p>
+                    <div className="grid gap-6 sm:grid-cols-2">
+                        <div>
+                            <h4 className="mb-2 font-semibold text-foreground">What does Wendev build?</h4>
+                            <p>Responsive websites, internal tools, mobile apps, and AI-enabled workflows for teams that need practical software.</p>
+                        </div>
+                        <div>
+                            <h4 className="mb-2 font-semibold text-foreground">How does a project start?</h4>
+                            <p>We begin with your goals, constraints, and users, then shape the smallest useful solution before expanding it.</p>
+                        </div>
+                    </div>
+                    <ul className="grid gap-2 sm:grid-cols-2" aria-label="Wendev capabilities">
+                        <li><strong className="text-foreground">Web:</strong> React, Next.js, Node.js</li>
+                        <li><strong className="text-foreground">Mobile:</strong> Flutter, Kotlin, Swift</li>
+                        <li><strong className="text-foreground">AI:</strong> Python, TensorFlow, data workflows</li>
+                        <li><strong className="text-foreground">Cloud:</strong> Firebase, Supabase, Docker</li>
+                    </ul>
+                </div>
+            </section>
         </section>
     );
 }

@@ -11,7 +11,7 @@ export interface PublicReview {
     createdAt: string;
 }
 
-const REVIEW_TIMEOUT_MS = 2_000;
+const REVIEW_TIMEOUT_MS = 5_000;
 
 export async function getApprovedReviews(limit = 12): Promise<PublicReview[]> {
     let timeoutId: ReturnType<typeof setTimeout> | undefined;

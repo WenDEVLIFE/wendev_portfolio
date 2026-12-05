@@ -61,7 +61,7 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                     <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">01 / Approach</p>
                     <h2 className="font-display text-4xl leading-none tracking-[-0.03em] md:text-6xl">Design meets Engineering</h2>
                 </div>
-                <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">A practical, collaborative process for turning complex ideas into useful products.</p>
+                <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">A practical, collaborative process for turning complex ideas into useful products that teams can maintain and grow.</p>
             </div>
             <div className="grid grid-cols-1 gap-px border border-border bg-border md:grid-cols-4 md:grid-rows-2">
                 {/* Why Choose Me — Values Card */}
@@ -157,7 +157,7 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                     <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help businesses turn complex ideas into dependable digital products that are easier to use, maintain, and grow. Wendev has delivered 10+ production apps, according to the <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
                     <figure className="border-l border-accent pl-5">
                         <blockquote className="font-display text-xl leading-snug tracking-[-0.01em] text-foreground md:text-2xl">
-                            &ldquo;I listen first, build second. Every feature starts with understanding exactly what you need, not with the framework I want to use.&rdquo;
+                            &ldquo;I listen first, build second. Every feature starts with a written goal, so scope stays honest and nothing gets built just because it looks impressive.&rdquo;
                         </blockquote>
                         <figcaption className="mt-3 text-xs text-muted-foreground">
                             &mdash; Frouen Medina Jr., full-stack developer at Wendev, explains the approach behind every engagement.
@@ -166,21 +166,21 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">What does Wendev build?</h4>
-                            <p>Responsive websites, internal tools, mobile apps, and AI-enabled workflows for teams that need practical software.</p>
+                            <p>Responsive websites, internal tools, mobile apps, and AI-enabled workflows for teams that need practical software they can maintain without a large engineering department.</p>
                         </div>
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">How does a project start?</h4>
-                            <p>We begin with your goals, constraints, and users, then shape the smallest useful solution before expanding it.</p>
+                            <p>We begin with your goals, constraints, and users, then shape the smallest useful solution before expanding it, so the first release proves value before the budget grows.</p>
                             <ol className="mt-4 list-decimal space-y-1 pl-5 text-xs">
                                 <li>Define the users and desired outcome.</li>
                                 <li>Choose the smallest useful first release.</li>
                                 <li>Build, review, test, and improve.</li>
+                                <li>Launch, monitor, and refine with real feedback.</li>
                             </ol>
                         </div>
                     </div>
-                    <div className="grid gap-2 text-xs sm:grid-cols-2">
-                        <p><strong className="text-foreground">Primary location:</strong> Philippines</p>
-                        <p><strong className="text-foreground">Project focus:</strong> Web, mobile, and AI-enabled products</p>
+                    <div className="text-xs">
+                        <p><strong className="text-foreground">Primary location:</strong> Philippines. <strong className="text-foreground">Project focus:</strong> web, mobile, and AI-enabled products for teams that need practical, maintainable software.</p>
                     </div>
                     <dl className="grid gap-3 sm:grid-cols-2">
                         <div><dt className="font-semibold text-foreground">Web</dt><dd>React, Next.js, Node.js</dd></div>
@@ -241,7 +241,7 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                                         ["Production apps shipped", "10+ apps", "Public project portfolio"],
                                         ["Core technologies in active use", `${TECH_STACK.length} technologies`, "Tech stack listed above"],
                                         ["Product platforms", "3 platforms", "Web, mobile, and AI-enabled"],
-                                        ["Delivery steps", "4 steps", "Discovery, scope, build, launch"],
+                                        ["Delivery steps", "4 steps", "Define, scope, build, launch"],
                                         ["Review moderation", "100% manual approval", "No review appears before approval"],
                                         ...(reviewCount > 0
                                             ? [
@@ -303,7 +303,7 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                         </tbody>
                     </table>
                 </div>
-                <p className="mt-4 text-xs text-muted-foreground">This comparison describes the typical tradeoffs of each model, not a guarantee for every project.</p>
+                <p className="mt-4 text-xs text-muted-foreground">This comparison describes the typical tradeoffs of each model, not a guarantee for every project; the right fit depends on scope, timeline, and the team you already have.</p>
             </section>
             <section className="faq mt-16 border-t border-border pt-12" aria-labelledby="faq-heading">
                 <div className="mb-8 max-w-2xl">

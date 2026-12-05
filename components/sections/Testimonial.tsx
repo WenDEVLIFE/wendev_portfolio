@@ -7,7 +7,7 @@ interface TestimonialProps {
 }
 
 const DEVELOPER_QUOTE =
-    "I listen first, build second. Every feature starts with understanding exactly what you need, then shipping the smallest useful version that proves the idea works.";
+    "I listen first, build second. Every feature starts with a written goal, so scope stays honest and nothing gets built just because it looks impressive.";
 
 function formatDate(value: string) {
     const date = new Date(value);
@@ -47,7 +47,7 @@ export function Testimonial({ review, reviewCount, averageRating }: TestimonialP
                     ) : (
                         <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
                             Every engagement is shaped around clear communication, a focused first release, and
-                            code that the next developer can maintain.
+                            code that the next developer can test and maintain.
                         </p>
                     )}
                 </div>

@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   // Optimize images
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 100],
     minimumCacheTTL: 60 * 60 * 24 * 30, // 30 days
   },
 

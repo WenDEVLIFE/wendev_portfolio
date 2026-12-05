@@ -9,7 +9,9 @@ interface ViewportSectionProps {
 }
 
 export function ViewportSection({ children, minHeight, label }: ViewportSectionProps) {
-    const [shouldRender, setShouldRender] = useState(false);
+    // Render the content in the initial HTML so search engines and assistive
+    // technology can discover the portfolio sections without waiting for JS.
+    const [shouldRender, setShouldRender] = useState(true);
     const markerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {

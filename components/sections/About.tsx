@@ -114,9 +114,10 @@ export function About() {
                 >
                     <GlobeIcon className="h-6 w-6 text-muted-foreground transition-colors group-hover:text-foreground" />
                     <div>
-                        <div className="font-display text-5xl mb-2">10+</div>
-                        <div className="text-xs text-muted-foreground uppercase tracking-widest font-bold">Production Apps</div>
-                        <p className="mt-3 text-xs leading-relaxed text-muted-foreground">According to Wendev&apos;s <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
+                        <p className="text-xs leading-relaxed text-muted-foreground">
+                            <span className="mr-2 font-display text-5xl text-foreground">10+</span>
+                            <span className="font-bold uppercase tracking-widest">production apps, according to Wendev&apos;s <a className="text-foreground underline" href="/work">public project portfolio</a> (2026)</span>
+                        </p>
                     </div>
                 </div>
 

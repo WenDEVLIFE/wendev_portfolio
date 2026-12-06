@@ -185,7 +185,7 @@ export function Reviews() {
             <section id="reviews" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 md:px-10 md:py-32 lg:px-16">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                 <div>
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">03 / Proof of work</p>
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">03 / Proof of work</span>
                     <h2 className="font-display mb-4 text-4xl leading-none tracking-[-0.03em] md:text-6xl">Client Reviews</h2>
                     <p className="max-w-lg text-muted-foreground">Client reviews and testimonials provide context about the collaboration behind the finished product: communication, technical judgment, reliability, and the ability to keep moving when requirements change. Every review is moderated before it appears. Read the available feedback, then contact me to discuss whether the working relationship fits your project.</p>
                 </div>

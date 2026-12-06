@@ -33,14 +33,14 @@ export function Hero({ content }: HeroProps) {
                     <a href="#reviews" className="underline underline-offset-4 hover:text-foreground">Reviews</a>
                     <a href="#contact" className="underline underline-offset-4 hover:text-foreground">Contact</a>
                 </nav>
-                <p className="mb-8 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="mb-8 text-xs font-bold uppercase tracking-[0.18em] text-muted-foreground">
                     {content.badge} <span className="mx-2 text-accent">/</span> Independent developer
-                </p>
+                </div>
                 <h1
                     className="font-display max-w-4xl text-6xl leading-[0.9] tracking-[-0.045em] text-foreground sm:text-7xl md:text-8xl lg:text-[clamp(5rem,9vw,9.5rem)]"
                     dangerouslySetInnerHTML={{ __html: content.name }}
                 />
-                <p className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">By Frouen Medina Jr.</p>
+                <div className="mt-5 text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">By Frouen Medina Jr.</div>
                 <div className="mt-10 flex max-w-2xl flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
                     <p className="max-w-lg text-lg leading-relaxed text-muted-foreground md:text-xl">
                         {content.tagline}

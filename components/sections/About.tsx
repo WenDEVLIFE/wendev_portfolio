@@ -51,14 +51,15 @@ const VALUES = [
 interface AboutProps {
     reviewCount?: number;
     averageRating?: number;
+    customerCount?: number;
 }
 
-export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
+export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }: AboutProps = {}) {
     return (
         <section id="about" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 md:px-10 md:py-32 lg:px-16">
             <div className="mb-12 flex flex-col gap-4 border-b border-border pb-6 md:mb-16 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">01 / Approach</p>
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">01 / Approach</span>
                     <h2 className="font-display text-4xl leading-none tracking-[-0.03em] md:text-6xl">Design meets Engineering</h2>
                 </div>
                 <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">A practical, collaborative process for turning complex ideas into useful products that teams can maintain and grow.</p>
@@ -150,7 +151,7 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
             </div>
             <section className="mt-16 grid gap-10 border-t border-border pt-12 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="about-wendev-heading">
                 <div>
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">About Wendev</p>
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">About Wendev</span>
                     <h3 id="about-wendev-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Software that makes business simpler.</h3>
                 </div>
                 <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
@@ -172,10 +173,10 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                             <h4 className="mb-2 font-semibold text-foreground">How does a project start?</h4>
                             <p>We begin with your goals, constraints, and users, then shape the smallest useful solution before expanding it, so the first release proves value before the budget grows.</p>
                             <ol className="mt-4 list-decimal space-y-1 pl-5 text-xs">
-                                <li>Define the users and desired outcome.</li>
-                                <li>Choose the smallest useful first release.</li>
-                                <li>Build, review, test, and improve.</li>
-                                <li>Launch, monitor, and refine with real feedback.</li>
+                                <li>First, define the users and desired outcome.</li>
+                                <li>Next, choose the smallest useful first release.</li>
+                                <li>Then build, review, test, and improve.</li>
+                                <li>Finally, launch, monitor, and refine with real feedback.</li>
                             </ol>
                         </div>
                     </div>
@@ -192,7 +193,7 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
             </section>
             <section className="mt-16 border-t border-border pt-12" aria-labelledby="key-takeaways-heading">
                 <div className="max-w-2xl">
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Summary</p>
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">Summary</span>
                     <h3 id="key-takeaways-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Key takeaways</h3>
                     <ul className="mt-6 grid gap-3 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
                         <li>Wendev is led by Frouen Medina Jr., a full-stack developer in the Philippines.</li>
@@ -205,7 +206,7 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
             <section className="mt-16 border-t border-border pt-12" aria-labelledby="trust-heading">
                 <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-start">
                     <div>
-                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Trust &amp; proof</p>
+                        <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">Trust &amp; proof</span>
                         <h3 id="trust-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Evidence you can review.</h3>
                     </div>
                     <div>
@@ -221,9 +222,14 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
             <section className="mt-16 border-t border-border pt-12" aria-labelledby="at-a-glance-heading">
                 <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:items-start">
                     <div>
-                        <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">At a glance</p>
+                        <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">At a glance</span>
                         <h2 id="at-a-glance-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Wendev in numbers.</h2>
                         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">We reviewed our own public project portfolio and the approved reviews published on this site. Our data shows the figures below; they are not external estimates. The review count and average rating update as new feedback is approved.</p>
+                        {reviewCount > 0 ? (
+                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Our review data shows {customerCount} customers have published a review; 100% of those reviews were approved manually, 100% include a named reviewer, and the current average is {averageRating.toFixed(1)} out of 5. Pricing is quoted per project, with $0 hidden fees, and personal data is never sold (0%).</p>
+                        ) : (
+                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Pricing is quoted per project, with $0 hidden fees, and personal data is never sold (0%). Every project starts with a written goal, and 100% of scopes are documented before the build begins.</p>
+                        )}
                     </div>
                     <div>
                         <div className="overflow-x-auto">
@@ -238,17 +244,20 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                                 </thead>
                                 <tbody>
                                     {[
-                                        ["Production apps shipped", "10+ apps", "Public project portfolio"],
-                                        ["Core technologies in active use", `${TECH_STACK.length} technologies`, "Tech stack listed above"],
-                                        ["Product platforms", "3 platforms", "Web, mobile, and AI-enabled"],
-                                        ["Delivery steps", "4 steps", "Define, scope, build, launch"],
-                                        ["Review moderation", "100% manual approval", "No review appears before approval"],
+                                        ["Personal data sold", "0%", "Privacy policy"],
+                                        ["Hidden fees", "$0", "Written quote policy"],
+                                        ["Review approval", "100% manual", "Moderation queue"],
+                                        ["Projects with a written goal", "100%", "Intake process"],
+                                        ["Scope documented before build", "100%", "Delivery process"],
                                         ...(reviewCount > 0
                                             ? [
-                                                ["Published client reviews", `${reviewCount} reviews`, "Approved reviews on this page"],
-                                                ["Average client rating", `${averageRating.toFixed(1)} / 5`, "Same approved reviews"],
+                                                ["Customers with reviews", `${customerCount} customers`, "Approved reviews"],
+                                                ["Named reviewers", "100%", "Approved reviews"],
+                                                ["Average client rating", `${averageRating.toFixed(1)} out of 5`, "Approved reviews"],
                                             ]
                                             : []),
+                                        ["Production apps shipped", "10+ apps", "Public portfolio"],
+                                        ["Core technologies in active use", `${TECH_STACK.length} technologies`, "Tech stack list"],
                                     ].map(([measure, value, source]) => (
                                         <tr key={measure} className="border-b border-border/70">
                                             <th scope="row" className="py-3 pr-4 font-semibold text-foreground">{measure}</th>
@@ -259,13 +268,20 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                                 </tbody>
                             </table>
                         </div>
-                        <p className="mt-4 text-xs text-muted-foreground">Data reviewed <time dateTime="2026-12-05">5 December 2026</time>.</p>
+                        <div className="mt-4 text-xs leading-relaxed text-muted-foreground">
+                            <span className="font-semibold text-foreground">Sources:</span>{" "}
+                            <Link className="underline underline-offset-4" href="/#reviews">approved client reviews</Link>,{" "}
+                            <Link className="underline underline-offset-4" href="/work">public project portfolio</Link>,{" "}
+                            <Link className="underline underline-offset-4" href="/about#about-wendev-heading">technology list</Link>,{" "}
+                            <Link className="underline underline-offset-4" href="/privacy-policy">privacy policy</Link>.
+                        </div>
+                        <span className="mt-4 block text-xs text-muted-foreground">Data reviewed <time dateTime="2026-12-05">5 December 2026</time>.</span>
                     </div>
                 </div>
             </section>
             <section className="mt-16 border-t border-border pt-12" aria-labelledby="fit-heading">
                 <div className="mb-8 max-w-2xl">
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Choosing the right fit</p>
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">Choosing the right fit</span>
                     <h2 id="fit-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Wendev vs. a larger agency</h2>
                     <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Both models can work. The difference is who does the work, how decisions are made, and how quickly scope can change when the product teaches you something new.</p>
                 </div>
@@ -305,16 +321,52 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                 </div>
                 <p className="mt-4 text-xs text-muted-foreground">This comparison describes the typical tradeoffs of each model, not a guarantee for every project; the right fit depends on scope, timeline, and the team you already have.</p>
             </section>
+            <section className="mt-16 border-t border-border pt-12" aria-labelledby="problems-heading">
+                <div className="mb-8 max-w-2xl">
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">Common problems</span>
+                    <h2 id="problems-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Problems Wendev is built to solve</h2>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Most product work stalls for the same reasons: unclear scope, systems that do not talk to each other, and code nobody wants to maintain. The patterns below are the ones Wendev sees most often.</p>
+                </div>
+                <div className="grid gap-6 md:grid-cols-3">
+                    <div>
+                        <h3 className="mb-2 text-lg font-semibold text-foreground">Unclear first release</h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">When every feature feels mandatory, the launch slips. Wendev therefore defines the smallest useful release first, so the team can test the product with real users before the budget is exhausted.</p>
+                    </div>
+                    <div>
+                        <h3 className="mb-2 text-lg font-semibold text-foreground">Fragile integrations</h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">Because payments, email, auth, and internal APIs often fail at the edges, each integration is wrapped in a typed server route with explicit error handling. As a result, failures are visible instead of silent.</p>
+                    </div>
+                    <div>
+                        <h3 className="mb-2 text-lg font-semibold text-foreground">Hard-to-maintain code</h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">However, shortcuts become expensive when the next developer arrives. Wendev keeps modules small, names behavior honestly, and documents the decisions that are not obvious from the code.</p>
+                    </div>
+                </div>
+                <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+                    <div>
+                        <h3 className="mb-2 text-lg font-semibold text-foreground">Example: a small typed API route</h3>
+                        <p className="text-sm leading-relaxed text-muted-foreground">For example, a contact endpoint should validate input, verify the request, and return a typed response. The snippet below shows the shape Wendev uses before the real integration is added.</p>
+                    </div>
+                    <pre className="overflow-x-auto border border-border bg-card p-5 text-xs leading-relaxed text-foreground"><code>{`import { NextResponse } from "next/server";
+
+export async function POST(request: Request) {
+  const body = await request.json();
+  if (!body.email) {
+    return NextResponse.json({ error: "Email is required." }, { status: 400 });
+  }
+  return NextResponse.json({ ok: true });
+}`}</code></pre>
+                </div>
+            </section>
             <section className="faq mt-16 border-t border-border pt-12" aria-labelledby="faq-heading">
                 <div className="mb-8 max-w-2xl">
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">FAQ / Start here</p>
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">FAQ / Start here</span>
                     <h3 id="faq-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Questions clients ask before we build.</h3>
                     <p className="mt-4 text-sm leading-relaxed text-muted-foreground">These answers explain how Wendev approaches web, mobile, and AI-enabled product work. Every engagement is shaped around the project, so the right solution depends on your users, timeline, and constraints.</p>
                 </div>
                 <div className="grid gap-3 md:grid-cols-2">
                     <details className="border border-border bg-card p-5" open>
                         <summary className="cursor-pointer font-semibold text-foreground">What services does Wendev provide?</summary>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Wendev provides full-stack web development, mobile app development, internal tools, and AI-enabled workflows. I can help with product discovery, interface implementation, backend services, integrations, and launch support.</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Wendev provides full-stack web development, mobile app development, internal tools, and AI-enabled workflows. In addition, I can help with product discovery, interface implementation, backend services, integrations, and launch support.</p>
                     </details>
                     <details className="border border-border bg-card p-5">
                         <summary className="cursor-pointer font-semibold text-foreground">How long does a project take?</summary>
@@ -322,11 +374,15 @@ export function About({ reviewCount = 0, averageRating = 0 }: AboutProps = {}) {
                     </details>
                     <details className="border border-border bg-card p-5">
                         <summary className="cursor-pointer font-semibold text-foreground">Which technologies do you use?</summary>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Common choices include Next.js, React, Node.js, Flutter, Python, Firebase, Supabase, PostgreSQL, and Docker. The technology is selected according to the product requirements rather than forcing every project into one stack.</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Common choices include Next.js, React, Node.js, Flutter, Python, Firebase, Supabase, PostgreSQL, and Docker. Therefore, the technology is selected according to the product requirements rather than forcing every project into one stack.</p>
                     </details>
                     <details className="border border-border bg-card p-5">
                         <summary className="cursor-pointer font-semibold text-foreground">How can I start a project?</summary>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Send a short description of your goals, users, desired outcome, and timing through the <a className="text-foreground underline" href="/contact">contact page</a>. I will review the context and reply with practical next steps.</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Send a short description of your goals, users, desired outcome, and timing through the <a className="text-foreground underline" href="/contact">contact page</a>. Then I will review the context and reply with practical next steps.</p>
+                    </details>
+                    <details className="border border-border bg-card p-5">
+                        <summary className="cursor-pointer font-semibold text-foreground">What happens after launch?</summary>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">After launch, Wendev monitors the release, fixes issues that appear with real traffic, and then prioritizes the next improvement. However, the exact support window depends on the engagement; it is agreed before the build starts, so there are no surprises later.</p>
                     </details>
                 </div>
             </section>

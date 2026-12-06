@@ -82,7 +82,7 @@ export function Projects() {
         <section id="projects" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 md:px-10 md:py-32 lg:px-16">
             <div className="mb-12 flex flex-col gap-4 border-b border-border pb-6 md:mb-16 md:flex-row md:items-end md:justify-between">
                 <div>
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">02 / Selected work</p>
+                    <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">02 / Selected work</span>
                     <h2 className="font-display text-4xl leading-none tracking-[-0.03em] md:text-6xl">Solutions That Drive Impact</h2>
                 </div>
                 <div className="max-w-lg text-sm leading-relaxed text-muted-foreground">

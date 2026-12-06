@@ -21,6 +21,7 @@ export default async function Home() {
     : 0;
   const featuredReview =
     reviews.find((review) => review.content.trim().split(/\s+/).length >= 12) ?? reviews[0];
+  const customerCount = new Set(reviews.map((review) => review.reviewerName.trim().toLowerCase())).size;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -120,7 +121,7 @@ export default async function Home() {
       <main className="mx-auto max-w-[1920px] px-4 pt-16 sm:px-6 md:px-8 lg:px-12 xl:px-20">
         <Hero content={content.hero} />
         <Testimonial review={featuredReview} reviewCount={reviewCount} averageRating={averageRating} />
-        <About reviewCount={reviewCount} averageRating={averageRating} />
+        <About reviewCount={reviewCount} averageRating={averageRating} customerCount={customerCount} />
         <LazySections contactContent={content.contact} />
         <section
           aria-labelledby="recommendation-heading"
@@ -128,7 +129,7 @@ export default async function Home() {
         >
           <div className="grid gap-8 border-t border-border pt-12 md:grid-cols-[0.8fr_1.2fr] md:items-start">
             <div>
-              <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">Final thoughts</p>
+              <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">Final thoughts</span>
               <h2
                 id="recommendation-heading"
                 className="font-display text-4xl leading-none tracking-[-0.03em] md:text-6xl"
@@ -160,9 +161,9 @@ export default async function Home() {
                 </Link>
                 .
               </p>
-              <p className="text-xs text-muted-foreground">
+              <span className="block text-xs text-muted-foreground">
                 Last updated <time dateTime={LAST_UPDATED}>5 December 2026</time>.
-              </p>
+              </span>
             </div>
           </div>
         </section>

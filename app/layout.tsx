@@ -1,7 +1,17 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { ThemeProvider } from "next-themes";
 import { DeferredToaster } from "@/components/ui/DeferredToaster";
+import { ResourceHints } from "@/components/ui/ResourceHints";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3eee6" },
+    { media: "(prefers-color-scheme: dark)", color: "#071b46" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://wendev.life"),
@@ -16,7 +26,16 @@ export const metadata: Metadata = {
   creator: "Frouen Medina Jr.",
   publisher: "Wendev",
   manifest: "/manifest.json",
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-PH": "/",
+      "x-default": "/",
+    },
+    types: {
+      "application/rss+xml": "/feed.xml",
+    },
+  },
   robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   openGraph: {
     type: "website",
@@ -37,6 +56,7 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: "/favicon.png",
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };
 
@@ -48,6 +68,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="antialiased">
+        <ResourceHints />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {children}
           <DeferredToaster />

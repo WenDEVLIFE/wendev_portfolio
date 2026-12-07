@@ -52,7 +52,10 @@ export function Testimonial({ review, reviewCount, averageRating }: TestimonialP
                     )}
                 </div>
                 <figure className="relative border-l border-accent pl-6 md:pl-8">
-                    <blockquote className="font-display text-xl leading-snug tracking-[-0.01em] text-foreground md:text-2xl">
+                    <blockquote
+                        cite="https://wendev.life/#reviews"
+                        className="font-display text-xl leading-snug tracking-[-0.01em] text-foreground md:text-2xl"
+                    >
                         &ldquo;{hasReviews && review ? review.content.trim() : DEVELOPER_QUOTE}&rdquo;
                     </blockquote>
                     <figcaption className="mt-5 text-sm text-muted-foreground">

@@ -157,7 +157,10 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                 <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
                     <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help you turn complex ideas into dependable digital products that are easier to use, maintain, and grow. Wendev has delivered 10+ production apps, according to the <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
                     <figure className="border-l border-accent pl-5">
-                        <blockquote className="font-display text-xl leading-snug tracking-[-0.01em] text-foreground md:text-2xl">
+                        <blockquote
+                            cite="https://wendev.life/about#about-wendev-heading"
+                            className="font-display text-xl leading-snug tracking-[-0.01em] text-foreground md:text-2xl"
+                        >
                             &ldquo;I listen first, build second. Every feature starts with a written goal, so scope stays honest and nothing gets built just because it looks impressive.&rdquo;
                         </blockquote>
                         <figcaption className="mt-3 text-xs text-muted-foreground">

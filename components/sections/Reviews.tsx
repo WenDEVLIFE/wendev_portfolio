@@ -37,7 +37,10 @@ function ReviewCard({ review, duplicate = false }: { review: Review; duplicate?:
                         />
                     ))}
                 </div>
-                <blockquote className="text-muted-foreground font-light text-base leading-relaxed mb-6 italic">
+                <blockquote
+                    cite="https://wendev.life/#reviews"
+                    className="text-muted-foreground font-light text-base leading-relaxed mb-6 italic"
+                >
                     &ldquo;{review.content}&rdquo;
                 </blockquote>
             </div>

@@ -86,7 +86,7 @@ export function Projects() {
                     <h2 className="font-display text-4xl leading-none tracking-[-0.03em] md:text-6xl">Solutions That Drive Impact</h2>
                 </div>
                 <div className="max-w-lg text-sm leading-relaxed text-muted-foreground">
-                    <p>This portfolio shows selected web, mobile, and application work built around real business needs. Each project balances a clear user experience with maintainable engineering, measurable constraints, and the integrations required for the product to work beyond a demo. For example, the work spans customer-facing interfaces, operational tools, and mobile products.</p>
+                    <p>This portfolio shows you selected web, mobile, and application work built around real business needs. Each project balances a clear user experience with maintainable engineering, measurable constraints, and the integrations required for the product to work beyond a demo. For example, the work spans customer-facing interfaces, operational tools, and mobile products.</p>
                     <ul className="mt-4 grid gap-1 text-xs sm:grid-cols-2">
                         <li>Clear product and user goals</li>
                         <li>Maintainable technical foundations</li>

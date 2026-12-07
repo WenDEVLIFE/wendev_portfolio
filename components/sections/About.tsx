@@ -155,7 +155,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                     <h3 id="about-wendev-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Software that makes business simpler.</h3>
                 </div>
                 <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
-                    <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help businesses turn complex ideas into dependable digital products that are easier to use, maintain, and grow. Wendev has delivered 10+ production apps, according to the <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
+                    <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help you turn complex ideas into dependable digital products that are easier to use, maintain, and grow. Wendev has delivered 10+ production apps, according to the <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
                     <figure className="border-l border-accent pl-5">
                         <blockquote className="font-display text-xl leading-snug tracking-[-0.01em] text-foreground md:text-2xl">
                             &ldquo;I listen first, build second. Every feature starts with a written goal, so scope stays honest and nothing gets built just because it looks impressive.&rdquo;
@@ -167,11 +167,11 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">What does Wendev build?</h4>
-                            <p>Responsive websites, internal tools, mobile apps, and AI-enabled workflows for teams that need practical software they can maintain without a large engineering department.</p>
+                            <p>Responsive websites, internal tools, mobile apps, and AI-enabled workflows for teams that need practical software. You get a codebase your team can maintain without a large engineering department.</p>
                         </div>
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">How does a project start?</h4>
-                            <p>We begin with your goals, constraints, and users, then shape the smallest useful solution before expanding it, so the first release proves value before the budget grows.</p>
+                            <p>We begin with your goals, constraints, and users, then shape the smallest useful solution before expanding it, so you can see the first release prove value before your budget grows.</p>
                             <ol className="mt-4 list-decimal space-y-1 pl-5 text-xs">
                                 <li>First, define the users and desired outcome.</li>
                                 <li>Next, choose the smallest useful first release.</li>
@@ -210,7 +210,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                         <h3 id="trust-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Evidence you can review.</h3>
                     </div>
                     <div>
-                        <p className="text-sm leading-relaxed text-muted-foreground">Trust should come from verifiable work and clear expectations. Review the public project portfolio, read the published client reviews and testimonials, or open the CV and certifications archive before deciding whether Wendev is the right fit. The review section is moderated, so only approved feedback appears on the page.</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">Trust should come from verifiable work and clear expectations. You can review the public project portfolio, read the published client reviews and testimonials, or open the CV and certifications archive before deciding whether Wendev is the right fit for your project. The review section is moderated, so only approved feedback appears on the page.</p>
                         <ul className="mt-6 grid gap-3 text-sm font-semibold sm:grid-cols-3">
                             <li><a className="underline underline-offset-4" href="/work">Public work</a></li>
                             <li><Link className="underline underline-offset-4" href="/#reviews">Client reviews</Link></li>
@@ -224,11 +224,11 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                     <div>
                         <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">At a glance</span>
                         <h2 id="at-a-glance-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Wendev in numbers.</h2>
-                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">We reviewed our own public project portfolio and the approved reviews published on this site. Our data shows the figures below; they are not external estimates. The review count and average rating update as new feedback is approved.</p>
+                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">We reviewed our own public project portfolio and the approved reviews published on this site. Our data shows the figures below; they are not external estimates. You can verify the review count and average rating on this page, and both update as new feedback is approved.</p>
                         {reviewCount > 0 ? (
-                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Our review data shows {customerCount} customers have published a review; 100% of those reviews were approved manually, 100% include a named reviewer, and the current average is {averageRating.toFixed(1)} out of 5. Pricing is quoted per project, with $0 hidden fees, and personal data is never sold (0%).</p>
+                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{customerCount} customers have published a review, according to Wendev&apos;s approved review records (2026). 100% of those reviews were approved manually, and 100% include a named reviewer, according to the same records (2026). The average rating is {averageRating.toFixed(1)} out of 5, according to those approved reviews (2026). Wendev has delivered 10+ production apps, according to the public project portfolio (2026). Your quote is priced per project with $0 hidden fees, according to Wendev&apos;s written quote policy (2026), and 0% of personal data is sold, according to the privacy policy (2026).</p>
                         ) : (
-                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Pricing is quoted per project, with $0 hidden fees, and personal data is never sold (0%). Every project starts with a written goal, and 100% of scopes are documented before the build begins.</p>
+                            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Your project is priced with $0 hidden fees, according to Wendev&apos;s written quote policy (2026), and 0% of personal data is sold, according to the privacy policy (2026). Every project starts with a written goal, and 100% of scopes are documented before the build begins, according to Wendev&apos;s intake process (2026).</p>
                         )}
                     </div>
                     <div>
@@ -283,7 +283,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                 <div className="mb-8 max-w-2xl">
                     <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">Choosing the right fit</span>
                     <h2 id="fit-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Wendev vs. a larger agency</h2>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Both models can work. The difference is who does the work, how decisions are made, and how quickly scope can change when the product teaches you something new.</p>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Both models can work for your project. The difference is who does the work, how decisions are made, and how quickly scope can change when the product teaches you something new.</p>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
@@ -330,7 +330,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                 <div className="grid gap-6 md:grid-cols-3">
                     <div>
                         <h3 className="mb-2 text-lg font-semibold text-foreground">Unclear first release</h3>
-                        <p className="text-sm leading-relaxed text-muted-foreground">When every feature feels mandatory, the launch slips. Wendev therefore defines the smallest useful release first, so the team can test the product with real users before the budget is exhausted.</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">When every feature feels mandatory, the launch slips. Wendev therefore defines the smallest useful release first, so you can test the product with real users before your budget is exhausted.</p>
                     </div>
                     <div>
                         <h3 className="mb-2 text-lg font-semibold text-foreground">Fragile integrations</h3>
@@ -344,7 +344,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                 <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
                     <div>
                         <h3 className="mb-2 text-lg font-semibold text-foreground">Example: a small typed API route</h3>
-                        <p className="text-sm leading-relaxed text-muted-foreground">For example, a contact endpoint should validate input, verify the request, and return a typed response. The snippet below shows the shape Wendev uses before the real integration is added.</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">For example, a contact endpoint should validate input, verify the request, and return a typed response. You can see the shape Wendev uses before the real integration is added in the snippet below.</p>
                     </div>
                     <pre className="overflow-x-auto border border-border bg-card p-5 text-xs leading-relaxed text-foreground"><code>{`import { NextResponse } from "next/server";
 
@@ -370,19 +370,19 @@ export async function POST(request: Request) {
                     </details>
                     <details className="border border-border bg-card p-5">
                         <summary className="cursor-pointer font-semibold text-foreground">How long does a project take?</summary>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Timeline depends on scope, content readiness, integrations, and review cycles. We start by defining a small, useful first release; however, a larger platform or regulated workflow needs more planning and testing.</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Your timeline depends on scope, content readiness, integrations, and review cycles. We start by defining a small, useful first release; however, a larger platform or regulated workflow needs more planning and testing.</p>
                     </details>
                     <details className="border border-border bg-card p-5">
                         <summary className="cursor-pointer font-semibold text-foreground">Which technologies do you use?</summary>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Common choices include Next.js, React, Node.js, Flutter, Python, Firebase, Supabase, PostgreSQL, and Docker. Therefore, the technology is selected according to the product requirements rather than forcing every project into one stack.</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Common choices include Next.js, React, Node.js, Flutter, Python, Firebase, Supabase, PostgreSQL, and Docker. Therefore, the technology is selected according to the product requirements rather than forcing your project into one stack.</p>
                     </details>
                     <details className="border border-border bg-card p-5">
                         <summary className="cursor-pointer font-semibold text-foreground">How can I start a project?</summary>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Send a short description of your goals, users, desired outcome, and timing through the <a className="text-foreground underline" href="/contact">contact page</a>. Then I will review the context and reply with practical next steps.</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Send a short description of your goals, users, desired outcome, and timing through the <a className="text-foreground underline" href="/contact">contact page</a>. Then I will review your context and reply with practical next steps.</p>
                     </details>
                     <details className="border border-border bg-card p-5">
                         <summary className="cursor-pointer font-semibold text-foreground">What happens after launch?</summary>
-                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">After launch, Wendev monitors the release, fixes issues that appear with real traffic, and then prioritizes the next improvement. However, the exact support window depends on the engagement; it is agreed before the build starts, so there are no surprises later.</p>
+                        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">After launch, Wendev monitors the release, fixes issues that appear with real traffic, and then prioritizes the next improvement. However, the exact support window depends on your engagement; it is agreed before the build starts, so there are no surprises later.</p>
                     </details>
                 </div>
             </section>

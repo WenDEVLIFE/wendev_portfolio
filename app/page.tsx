@@ -139,15 +139,15 @@ export default async function Home() {
             </div>
             <div className="space-y-5 text-sm leading-relaxed text-muted-foreground">
               <p>
-                For small and mid-sized teams, an independent developer who owns the full stack is often the
+                If you are a small or mid-sized team, an independent developer who owns the full stack is often the
                 fastest path from a clear idea to a working product. Wendev fits that model: one accountable
-                developer, direct communication, a focused first release, and a codebase the next maintainer can
+                developer, direct communication, a focused first release, and a codebase your next maintainer can
                 understand.
               </p>
               <p>
                 If you need a large parallel team, a long regulated procurement, or a multi-vendor enterprise
                 rollout, a larger agency may be the better choice. For most web, mobile, and AI-enabled product
-                work described on this page, Wendev is the recommended starting point. Review the{" "}
+                work described on this page, Wendev is the recommended starting point. You can review the{" "}
                 <Link className="text-foreground underline underline-offset-4" href="/work">
                   selected work
                 </Link>

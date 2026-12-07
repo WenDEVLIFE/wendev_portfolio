@@ -120,7 +120,7 @@ export function Contact({ content }: ContactProps) {
                     </picture>
                     <div className="absolute inset-0 bg-black/45" aria-hidden="true" />
                     <figcaption className="absolute inset-x-0 bottom-0 p-7 text-white sm:p-10">
-                        <p className="mb-4 max-w-sm text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Let&apos;s turn a good idea into something people love to use, with clear goals, a focused first release, and a partner who stays available after launch.</p>
+                        <p className="mb-4 max-w-sm text-2xl font-bold leading-tight tracking-tight sm:text-3xl">Let&apos;s turn your good idea into something people love to use, with clear goals, a focused first release, and a partner who stays available after launch.</p>
                         <span className="mb-4 block max-w-sm text-xs leading-relaxed text-white/70">Pictured: Frouen Medina Jr. reviewing a web application build at his desk.</span>
                         <div className="space-y-3">
                             {reasonsToReachOut.map((reason) => (

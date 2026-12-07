@@ -17,7 +17,7 @@ export function Hero({ content }: HeroProps) {
                         <li aria-current="page" className="text-foreground">Full-Stack Development</li>
                     </ol>
                 </nav>
-                <p className="mb-6 max-w-xl text-sm leading-relaxed text-muted-foreground">Wendev helps businesses plan, design, and build dependable web, mobile, and AI-enabled products that turn complex requirements into practical tools.</p>
+                <p className="mb-6 max-w-xl text-sm leading-relaxed text-muted-foreground">Wendev helps you plan, design, and build dependable web, mobile, and AI-enabled products that turn your complex requirements into practical tools.</p>
                 <div className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     <span className="text-accent">Services</span>
                     <span>Web development</span>

@@ -1,4 +1,4 @@
-const HOST = "wendev.life";
+const HOST = "www.wendev.life";
 const KEY = "3ac354ceb56f400491cdf7dc2fcd95ed";
 const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 

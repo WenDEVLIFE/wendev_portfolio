@@ -9,6 +9,7 @@ Wendev is the independent full-stack development practice of Frouen Medina Jr., 
 - Email: medinajrfrouen@gmail.com
 - Summary: https://wendev.life/ai/summary.json
 - FAQ: https://wendev.life/ai/faq.json
+- IndexNow key: https://www.wendev.life/3ac354ceb56f400491cdf7dc2fcd95ed.txt
 
 ## Services
 

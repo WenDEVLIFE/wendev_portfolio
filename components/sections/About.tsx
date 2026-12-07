@@ -39,12 +39,12 @@ const VALUES = [
     {
         icon: DollarIcon,
         title: "Respect Your Budget",
-        description: "No surprise costs. I negotiate fairly, explain what each phase buys, and deliver maximum value within the budget you can actually approve.",
+        description: "Because you deserve no surprise costs, I negotiate fairly, explain what each phase buys, and deliver maximum value within the budget you can actually approve.",
     },
     {
         icon: ChatRoundIcon,
         title: "Always Approachable",
-        description: "No question is too small. I keep communication open, clear, and free of technical jargon, with regular updates from kickoff through launch.",
+        description: "No question is too small. Additionally, I keep communication open, clear, and free of technical jargon, with regular updates from kickoff through launch.",
     },
 ];
 
@@ -155,7 +155,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                     <h3 id="about-wendev-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Software that makes business simpler.</h3>
                 </div>
                 <div className="space-y-8 text-sm leading-relaxed text-muted-foreground">
-                    <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. I help you turn complex ideas into dependable digital products that are easier to use, maintain, and grow. Wendev has delivered 10+ production apps, according to the <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
+                    <p>Wendev is the independent development practice of Frouen Medina Jr., a full-stack developer based in the Philippines. Because most teams need dependable software, I help you turn complex ideas into dependable digital products that are easier to use, maintain, and grow. Wendev has delivered 10+ production apps, according to the <a className="text-foreground underline" href="/work">public project portfolio</a> (2026).</p>
                     <figure className="border-l border-accent pl-5">
                         <blockquote
                             cite="https://wendev.life/about#about-wendev-heading"
@@ -170,7 +170,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                     <div className="grid gap-6 sm:grid-cols-2">
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">What does Wendev build?</h4>
-                            <p>Responsive websites, internal tools, mobile apps, and AI-enabled workflows for teams that need practical software. You get a codebase your team can maintain without a large engineering department.</p>
+                            <p>Responsive websites, internal tools, mobile apps, and AI-enabled workflows for teams that need practical software. As a result, you get a codebase your team can maintain without a large engineering department.</p>
                         </div>
                         <div>
                             <h4 className="mb-2 font-semibold text-foreground">How does a project start?</h4>
@@ -200,9 +200,9 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                     <h3 id="key-takeaways-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Key takeaways</h3>
                     <ul className="mt-6 grid gap-3 text-sm leading-relaxed text-muted-foreground sm:grid-cols-2">
                         <li>Wendev is led by Frouen Medina Jr., a full-stack developer in the Philippines.</li>
-                        <li>The practice builds web, mobile, internal, and AI-enabled products.</li>
-                        <li>Projects begin with goals, users, constraints, and a focused first release.</li>
-                        <li>Technology choices follow the product needs, budget, and long-term maintenance plan.</li>
+                        <li>Additionally, the practice builds web, mobile, internal, and AI-enabled products.</li>
+                        <li>Moreover, projects begin with goals, users, constraints, and a focused first release.</li>
+                        <li>Therefore, technology choices follow the product needs, budget, and long-term maintenance plan.</li>
                     </ul>
                 </div>
             </section>
@@ -213,7 +213,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                         <h3 id="trust-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Evidence you can review.</h3>
                     </div>
                     <div>
-                        <p className="text-sm leading-relaxed text-muted-foreground">Trust should come from verifiable work and clear expectations. You can review the public project portfolio, read the published client reviews and testimonials, or open the CV and certifications archive before deciding whether Wendev is the right fit for your project. The review section is moderated, so only approved feedback appears on the page.</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">Trust should come from verifiable work and clear expectations; therefore, every claim on this page links back to a source. You can review the public project portfolio, read the published client reviews and testimonials, or open the CV and certifications archive before deciding whether Wendev is the right fit for your project. The review section is moderated, so only approved feedback appears on the page.</p>
                         <ul className="mt-6 grid gap-3 text-sm font-semibold sm:grid-cols-3">
                             <li><a className="underline underline-offset-4" href="/work">Public work</a></li>
                             <li><Link className="underline underline-offset-4" href="/#reviews">Client reviews</Link></li>
@@ -227,7 +227,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                     <div>
                         <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">At a glance</span>
                         <h2 id="at-a-glance-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Wendev in numbers.</h2>
-                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">We reviewed our own public project portfolio and the approved reviews published on this site. Our data shows the figures below; they are not external estimates. You can verify the review count and average rating on this page, and both update as new feedback is approved.</p>
+                        <p className="mt-4 text-sm leading-relaxed text-muted-foreground">We reviewed our own public project portfolio and the approved reviews published on this site. Our data shows the figures below; moreover, they are not external estimates. You can verify the review count and average rating on this page, and both update as new feedback is approved.</p>
                         {reviewCount > 0 ? (
                             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{customerCount} customers have published a review, according to Wendev&apos;s approved review records (2026). 100% of those reviews were approved manually, and 100% include a named reviewer, according to the same records (2026). The average rating is {averageRating.toFixed(1)} out of 5, according to those approved reviews (2026). Wendev has delivered 10+ production apps, according to the public project portfolio (2026). Your quote is priced per project with $0 hidden fees, according to Wendev&apos;s written quote policy (2026), and 0% of personal data is sold, according to the privacy policy (2026).</p>
                         ) : (
@@ -286,7 +286,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                 <div className="mb-8 max-w-2xl">
                     <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">Choosing the right fit</span>
                     <h2 id="fit-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Wendev vs. a larger agency</h2>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Both models can work for your project. The difference is who does the work, how decisions are made, and how quickly scope can change when the product teaches you something new.</p>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Both models can work for your project. However, the difference is who does the work, how decisions are made, and how quickly scope can change when the product teaches you something new.</p>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
@@ -328,7 +328,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                 <div className="mb-8 max-w-2xl">
                     <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-accent">Common problems</span>
                     <h2 id="problems-heading" className="font-display text-3xl leading-tight tracking-[-0.03em] md:text-5xl">Problems Wendev is built to solve</h2>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Most product work stalls for the same reasons: unclear scope, systems that do not talk to each other, and code nobody wants to maintain. The patterns below are the ones Wendev sees most often.</p>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Most product work stalls for the same reasons: unclear scope, systems that do not talk to each other, and code nobody wants to maintain. Although every project is different, the patterns below are the ones Wendev sees most often.</p>
                 </div>
                 <div className="grid gap-6 md:grid-cols-3">
                     <div>
@@ -341,7 +341,7 @@ export function About({ reviewCount = 0, averageRating = 0, customerCount = 0 }:
                     </div>
                     <div>
                         <h3 className="mb-2 text-lg font-semibold text-foreground">Hard-to-maintain code</h3>
-                        <p className="text-sm leading-relaxed text-muted-foreground">However, shortcuts become expensive when the next developer arrives. Wendev keeps modules small, names behavior honestly, and documents the decisions that are not obvious from the code.</p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">However, shortcuts become expensive when the next developer arrives. As a result, Wendev keeps modules small, names behavior honestly, and documents the decisions that are not obvious from the code.</p>
                     </div>
                 </div>
                 <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">

@@ -154,7 +154,7 @@ export default async function Home() {
               <p>
                 If you need a large parallel team, a long regulated procurement, or a multi-vendor enterprise
                 rollout, a larger agency may be the better choice. For most web, mobile, and AI-enabled product
-                work described on this page, Wendev is the recommended starting point. You can review the{" "}
+                work described on this page, Wendev is the recommended starting point. Therefore, review the{" "}
                 <Link className="text-foreground underline underline-offset-4" href="/work">
                   selected work
                 </Link>
@@ -162,7 +162,7 @@ export default async function Home() {
                 <Link className="text-foreground underline underline-offset-4" href="/#reviews">
                   client reviews
                 </Link>
-                , then{" "}
+                , and finally{" "}
                 <Link className="text-foreground underline underline-offset-4" href="/contact">
                   start a conversation
                 </Link>

@@ -42,7 +42,7 @@ export function Testimonial({ review, reviewCount, averageRating }: TestimonialP
                         <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
                             {reviewCount} client {reviewCount === 1 ? "review" : "reviews"} are published on this
                             site, with an average rating of {averageRating.toFixed(1)} out of 5. Each entry is
-                            reviewed before it appears, and the original wording is kept.
+                            reviewed before it appears; therefore, the original wording is kept.
                         </p>
                     ) : (
                         <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">

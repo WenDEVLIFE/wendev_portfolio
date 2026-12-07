@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   creator: "Frouen Medina Jr.",
   publisher: "Wendev",
   manifest: "/manifest.json",
+  other: {
+    indexnow: "https://www.wendev.life/3ac354ceb56f400491cdf7dc2fcd95ed.txt",
+  },
   alternates: {
     canonical: "/",
     languages: {
